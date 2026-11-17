@@ -1,0 +1,6 @@
+# Archivos internos (no se publican)
+.claude/
+.playwright-mcp/
+instagram-contenido.md
+# Imágenes descargadas de Facebook que la página no usa
+img/foto-*.jpg
