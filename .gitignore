@@ -1,4 +1,5 @@
 # Archivos internos (no se publican)
+.env
 .claude/
 .playwright-mcp/
 instagram-contenido.md
