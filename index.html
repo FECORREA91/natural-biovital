@@ -1,1186 +1,135 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soluciones de Vivienda Fuerzas Militares</title>
-<meta name="description" content="Asesoría para miembros activos y pensionados de la Fuerza Pública: retiro de ahorro de vivienda, cesantías, compra y mejoras de vivienda, y trámite de licencia de conducción.">
-<meta name="theme-color" content="#081226">
-<meta property="og:image" content="img/portada.jpg">
-<link rel="icon" type="image/jpeg" href="img/logo.jpg">
-<meta property="og:title" content="Soluciones de Vivienda Fuerzas Militares">
-<meta property="og:description" content="Haz realidad el sueño de tener vivienda propia. Asesoría rápida y personalizada por WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo tienda Natural Biovital</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo de tienda online preparado por FCS Tech. Productos y precios de ejemplo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
-  @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1714);--ink:light-dark(#10231d,#eef6f2);--soft:light-dark(#4d625a,#a9bfb6);--line:light-dark(#d9e5df,#26382f);--card:light-dark(#edf6f1,#15241e);--green:#177a60;--deep:#0c4839;--link:light-dark(#11684f,#7fd6b8);--sun:#ffc533}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(28px,4vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.b{background:var(--green);color:#fff;font-weight:700;border-radius:12px;padding:10px 20px}.b:hover{background:var(--deep)}.b.sun{background:var(--sun);color:#10231d}.b.sun:hover{background:#ffd566}.b.out{background:none;color:var(--link);box-shadow:inset 0 0 0 2px currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
 
-  :root {
-    --bg: #081226;
-    --bg-2: #0d1b36;
-    --surface: rgba(255,255,255,.045);
-    --surface-2: rgba(255,255,255,.08);
-    --border: rgba(255,255,255,.11);
-    --text: #eef2fa;
-    --muted: #a5b1c8;
-    --accent: #e7bd4f;      /* dorado de la marca */
-    --accent-2: #6f9dff;    /* azul */
-    --accent-ink: #1a1405;
-    --wa: #25d366;
-    --radius: 20px;
-    --maxw: 1180px;
-    --shadow: 0 20px 60px -20px rgba(0,0,0,.6);
-    color-scheme: dark;
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f4f6fb;
-      --bg-2: #e9edf6;
-      --surface: rgba(10,25,60,.035);
-      --surface-2: rgba(10,25,60,.06);
-      --border: rgba(10,25,60,.12);
-      --text: #0b1734;
-      --muted: #4b5875;
-      --accent: #a37a14;
-      --accent-2: #1f4fb0;
-      --accent-ink: #fffaf0;
-      --shadow: 0 20px 50px -25px rgba(10,25,60,.35);
-      color-scheme: light;
-    }
-  }
-  :root[data-theme="light"] {
-    --bg: #f4f6fb; --bg-2: #e9edf6; --surface: rgba(10,25,60,.035); --surface-2: rgba(10,25,60,.06);
-    --border: rgba(10,25,60,.12); --text: #0b1734; --muted: #4b5875; --accent: #a37a14; --accent-2: #1f4fb0;
-    --accent-ink: #fffaf0; --shadow: 0 20px 50px -25px rgba(10,25,60,.35); color-scheme: light;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  body {
-    margin: 0;
-    font-family: "Inter", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  h1, h2, h3 { font-family: "Space Grotesk", "Inter", sans-serif; line-height: 1.12; letter-spacing: -.02em; margin: 0; }
-  a { color: inherit; }
-  img, svg { display: block; }
-  .wrap { width: min(var(--maxw), 100% - 32px); margin-inline: auto; }
-
-  /* ---------- Fondo animado ---------- */
-  .bg-grid {
-    position: fixed; inset: 0; z-index: -2; pointer-events: none;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-    opacity: .45;
-  }
-  .blob {
-    position: fixed; z-index: -1; pointer-events: none; filter: blur(90px); opacity: .35; border-radius: 50%;
-    animation: float 18s ease-in-out infinite alternate;
-  }
-  .blob.b1 { width: 520px; height: 520px; background: var(--accent-2); top: -160px; left: -120px; }
-  .blob.b2 { width: 460px; height: 460px; background: var(--accent); top: 120px; right: -160px; animation-delay: -6s; opacity: .22; }
-  @keyframes float { to { transform: translate3d(60px, 80px, 0) scale(1.1); } }
-
-  /* ---------- Barra de progreso de scroll (scroll-driven animations) ---------- */
-  .progress {
-    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
-    background: linear-gradient(90deg, var(--accent-2), var(--accent));
-    transform-origin: 0 50%; transform: scaleX(0);
-  }
-  @supports (animation-timeline: scroll()) {
-    .progress { animation: grow linear both; animation-timeline: scroll(root); }
-    @keyframes grow { to { transform: scaleX(1); } }
-  }
-
-  /* ---------- Header ---------- */
-  header.top {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    background: color-mix(in srgb, var(--bg) 72%, transparent);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; }
-  .brand-mark {
-    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none;
-    background: linear-gradient(135deg, var(--accent-2), var(--accent));
-    color: #0b1410;
-  }
-  .brand-logo {
-    width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex: none;
-    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-    box-shadow: 0 6px 18px -8px rgba(231,189,79,.6);
-  }
-  .brand small { display: block; color: var(--muted); font-weight: 500; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
-  .brand span { font-family: "Space Grotesk", sans-serif; font-size: 1.02rem; line-height: 1.15; }
-  .links { display: flex; gap: 4px; align-items: center; }
-  .links a {
-    text-decoration: none; color: var(--muted); font-size: .93rem; font-weight: 500;
-    padding: 8px 12px; border-radius: 10px; transition: color .2s, background .2s;
-  }
-  .links a:hover { color: var(--text); background: var(--surface-2); }
-  .nav-actions { display: flex; align-items: center; gap: 8px; }
-  .icon-btn {
-    width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; cursor: pointer;
-    background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  }
-  .menu-btn { display: none; }
-
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 14px 22px; border-radius: 14px; font-weight: 600; font-size: .98rem; text-decoration: none;
-    border: 1px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
-    font-family: inherit;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-wa { background: var(--wa); color: #06260f; box-shadow: 0 10px 30px -10px rgba(37,211,102,.6); }
-  .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
-  .btn-sm { padding: 10px 16px; font-size: .9rem; border-radius: 12px; }
-
-  /* ---------- Hero ---------- */
-  .hero { padding: clamp(56px, 9vw, 110px) 0 60px; }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--border); font-size: .85rem; color: var(--muted); margin-bottom: 22px;
-  }
-  .pill b { background: var(--accent); color: var(--accent-ink); padding: 2px 10px; border-radius: 999px; font-size: .74rem; letter-spacing: .04em; }
-  .hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.2rem); font-weight: 700; }
-  .grad {
-    background: linear-gradient(100deg, var(--accent-2), var(--accent) 60%, var(--accent-2));
-    background-size: 200% auto;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shine 6s linear infinite;
-  }
-  @keyframes shine { to { background-position: 200% center; } }
-  .hero p.lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 56ch; margin: 22px 0 32px; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .audience { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; font-size: .9rem;
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .chip svg { color: var(--accent-2); }
-
-  /* Tarjeta destacada con borde animado (@property) */
-  .glow-card {
-    position: relative; border-radius: 28px; padding: 2px;
-    background: conic-gradient(from var(--angle), var(--accent-2), var(--accent), transparent 40%, var(--accent-2));
-    animation: spin 6s linear infinite;
-    box-shadow: var(--shadow);
-  }
-  @keyframes spin { to { --angle: 360deg; } }
-  .glow-inner {
-    border-radius: 26px; padding: 30px; background: var(--bg-2);
-    backdrop-filter: blur(10px);
-  }
-  .stat-big { font-family: "Space Grotesk", sans-serif; font-size: clamp(3.4rem, 7vw, 4.6rem); font-weight: 700; line-height: 1; }
-  .stat-big small { font-size: .38em; color: var(--muted); font-weight: 500; margin-left: 6px; }
-  .glow-inner h3 { font-size: 1.15rem; margin: 10px 0 6px; }
-  .glow-inner p { color: var(--muted); margin: 0 0 22px; font-size: .95rem; }
-  .mini-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .mini-list li { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; }
-  .tick {
-    flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
-    background: color-mix(in srgb, var(--accent-2) 20%, transparent); color: var(--accent-2);
-  }
-
-  /* Imagen de marca en el hero */
-  .hero-visual { position: relative; }
-  .hero-visual .glow-inner { padding: 0; overflow: hidden; }
-  .hero-visual img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
-  .float-badge {
-    position: absolute; left: -18px; bottom: -26px; z-index: 2;
-    display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px;
-    background: color-mix(in srgb, var(--bg-2) 82%, transparent);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border); box-shadow: var(--shadow);
-  }
-  .float-badge .num { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--accent); }
-  .float-badge .lbl { font-size: .85rem; color: var(--muted); line-height: 1.3; }
-  .float-badge .lbl b { color: var(--text); display: block; font-size: .95rem; }
-  .float-badge.b2 { left: auto; right: -14px; bottom: auto; top: -22px; padding: 10px 14px; gap: 10px; }
-  .float-badge.b2 .tick { width: 28px; height: 28px; }
-
-  /* ---------- Cinta animada de servicios ---------- */
-  .ticker {
-    position: relative; overflow: hidden; padding: 18px 0; margin-bottom: 56px;
-    border-block: 1px solid var(--border);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--accent-2) 10%, transparent), color-mix(in srgb, var(--accent) 10%, transparent));
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .ticker-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-  .ticker:hover .ticker-track { animation-play-state: paused; }
-  .ticker-track span {
-    display: inline-flex; align-items: center; gap: 18px; padding-right: 18px; white-space: nowrap;
-    font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: clamp(1rem, 2vw, 1.35rem); letter-spacing: -.01em;
-  }
-  .ticker-track span::after { content: "✦"; color: var(--accent); font-size: .8em; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
-  /* ---------- Campañas (bento) ---------- */
-  .bento-x { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-  .cx {
-    container-type: inline-size; position: relative; overflow: hidden; isolation: isolate;
-    border-radius: 28px; border: 1px solid var(--border); background: var(--surface);
-    padding: clamp(22px, 3.2vw, 36px); display: flex; flex-direction: column; gap: 16px;
-  }
-  /* textura de grano */
-  .cx::after {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .08; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .cx h3 { font-size: clamp(1.45rem, 6cqi, 2.6rem); line-height: 1.05; letter-spacing: -.03em; }
-  .cx h3 .gold {
-    background: linear-gradient(100deg, #f6d77c, var(--accent) 45%, #b8862a);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .cx p { margin: 0; color: var(--muted); }
-  .tag {
-    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-    font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid var(--border);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  }
-  .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 4px color-mix(in srgb, var(--wa) 25%, transparent); }
-  .tricolor { display: flex; width: 120px; height: 5px; border-radius: 99px; overflow: hidden; }
-  .tricolor b { flex: 2; background: #fcd116; } .tricolor b + b { flex: 1; background: #003893; } .tricolor b + b + b { background: #ce1126; }
-
-  /* Tarjetas con foto */
-  .cx.photo { justify-content: flex-end; min-height: 480px; color: #fff; border-color: rgba(255,255,255,.12); }
-  .cx.photo > img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
-    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
-  }
-  .cx.photo:hover > img { transform: scale(1.05); }
-  .cx.photo::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(6,14,32,.05) 20%, rgba(6,14,32,.55) 55%, rgba(6,14,32,.94));
-  }
-  .cx.photo p { color: rgba(255,255,255,.82); }
-  .cx.photo .tag { position: absolute; top: clamp(18px, 3vw, 28px); left: clamp(18px, 3vw, 28px); color: #fff; background: rgba(6,14,32,.45); border-color: rgba(255,255,255,.2); }
-
-  /* Tarjeta "sueño" con malla de color */
-  .cx.mesh {
-    background:
-      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 55%),
-      radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 60%),
-      var(--bg-2);
-  }
-  .svc { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  @container (min-width: 440px) { .svc { grid-template-columns: 1fr 1fr; } }
-  .svc li {
-    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; font-size: .94rem; font-weight: 500;
-    background: color-mix(in srgb, var(--bg) 45%, transparent); border: 1px solid var(--border);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  }
-  .svc li svg { flex: none; color: var(--accent); }
-  .bolt {
-    display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; margin-top: auto;
-    background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  }
-  .bolt strong { font-family: "Space Grotesk", sans-serif; font-size: 1.9rem; line-height: 1; color: var(--accent); white-space: nowrap; }
-  .bolt span { font-size: .92rem; line-height: 1.35; }
-
-  /* Tarjeta modalidades */
-  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .mode {
-    border-radius: 20px; padding: 18px; position: relative; overflow: hidden;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--accent-2) 18%, var(--surface)), var(--surface));
-    border: 1px solid var(--border);
-  }
-  .mode small { display: block; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .mode b {
-    display: block; font-family: "Space Grotesk", sans-serif; font-size: clamp(2.6rem, 14cqi, 4rem); line-height: 1; margin-top: 6px;
-    background: linear-gradient(180deg, #f6d77c, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pills span {
-    display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; font-size: .88rem; font-weight: 500;
-    background: var(--surface-2); border: 1px solid var(--border);
-  }
-  .pills span svg { color: var(--wa); }
-
-  /* Barra WhatsApp sobre foto */
-  .wa-bar {
-    display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; text-decoration: none; color: #fff;
-    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
-    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
-    transition: background .2s, transform .2s;
-  }
-  .wa-bar:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
-  .wa-bar .wa-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: 0 10px 24px -8px rgba(37,211,102,.7); }
-  .wa-bar small { display: block; font-size: .82rem; opacity: .85; }
-  .wa-bar strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: clamp(1.4rem, 8cqi, 2.1rem); line-height: 1.05; color: #ffd75e; letter-spacing: .01em; }
-
-  /* Lista numerada */
-  .numlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: n; }
-  @container (min-width: 560px) { .numlist { grid-template-columns: 1fr 1fr; } }
-  .numlist li {
-    counter-increment: n; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px;
-    background: var(--surface); border: 1px solid var(--border); font-weight: 600;
-  }
-  .numlist li::before {
-    content: counter(n); flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-    font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--accent-ink);
-    background: linear-gradient(135deg, #f6d77c, var(--accent));
-  }
-  .numlist li svg { margin-left: auto; color: var(--muted); flex: none; }
-  .cx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto; }
-  .cx-foot p { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 1.1rem; color: var(--text); }
-
-  .x-a { grid-column: span 7; grid-row: span 2; }
-  .x-b { grid-column: span 5; }
-  .x-c { grid-column: span 5; }
-  .x-d { grid-column: span 5; }
-  .x-e { grid-column: span 7; }
-  .campaign-foot { display: flex; justify-content: center; margin-top: 28px; }
-
-  /* ---------- Secciones ---------- */
-  section { padding: clamp(64px, 9vw, 110px) 0; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; }
-  .sec-head { max-width: 680px; margin-bottom: 48px; }
-  .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 10px 0 14px; }
-  .sec-head p { color: var(--muted); margin: 0; font-size: 1.05rem; }
-  .center { text-align: center; margin-inline: auto; }
-
-  /* Servicios: bento grid + container queries */
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-  .card {
-    container-type: inline-size;
-    position: relative; overflow: hidden;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 28px; transition: border-color .3s, transform .3s, background .3s;
-  }
-  .card::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%);
-  }
-  .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); transform: translateY(-4px); }
-  .card:hover::before { opacity: 1; }
-  .card .ico {
-    width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 20px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 25%, transparent), color-mix(in srgb, var(--accent) 25%, transparent));
-    color: var(--accent); border: 1px solid var(--border);
-  }
-  .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-  .card p { color: var(--muted); margin: 0 0 16px; }
-  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .93rem; display: grid; gap: 4px; }
-  .card .more {
-    display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-weight: 600; font-size: .92rem;
-    color: var(--accent); text-decoration: none;
-  }
-  .c-a { grid-column: span 3; } .c-b { grid-column: span 3; }
-  .c-c { grid-column: span 2; } .c-d { grid-column: span 2; } .c-e { grid-column: span 2; }
-  @container (min-width: 460px) {
-    .card .inner { display: grid; grid-template-columns: auto 1fr; gap: 0 22px; }
-    .card .inner .ico { grid-row: span 3; }
-  }
-
-  /* Quién puede acceder */
-  .who { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .who .card h3 { display: flex; align-items: center; gap: 12px; }
-  .badge {
-    font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px;
-    border-radius: 999px; background: var(--surface-2); color: var(--accent); border: 1px solid var(--border);
-  }
-
-  /* Proceso / timeline */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; position: relative; }
-  .step {
-    counter-increment: step; position: relative; padding: 28px 24px; border-radius: var(--radius);
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .step::before {
-    content: counter(step, decimal-leading-zero);
-    font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 2.4rem; line-height: 1;
-    background: linear-gradient(135deg, var(--accent-2), var(--accent));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    display: block; margin-bottom: 16px;
-  }
-  .step h3 { font-size: 1.1rem; margin-bottom: 8px; }
-  .step p { color: var(--muted); margin: 0; font-size: .94rem; }
-
-  /* Documentos (tabs) */
-  .docs { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
-  .tablist { display: grid; gap: 8px; }
-  .tab {
-    text-align: left; padding: 14px 16px; border-radius: 14px; cursor: pointer; font: inherit; font-weight: 500;
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all .2s;
-  }
-  .tab[aria-selected="true"] {
-    color: var(--text); border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-  }
-  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; }
-  .panel h3 { font-size: 1.4rem; margin-bottom: 8px; }
-  .panel > p { color: var(--muted); margin: 0 0 20px; }
-  .checklist { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
-  .checklist li {
-    display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .note {
-    display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; font-size: .9rem; color: var(--muted);
-    background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
-  }
-  .note svg { flex: none; color: var(--accent); margin-top: 2px; }
-
-  /* Beneficios */
-  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .benefit { padding: 26px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
-  .benefit .ico { color: var(--accent-2); margin-bottom: 14px; }
-  .benefit h3 { font-size: 1.08rem; margin-bottom: 6px; }
-  .benefit p { margin: 0; color: var(--muted); font-size: .94rem; }
-
-  /* Asistente de consulta */
-  .assist {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 28px; overflow: hidden;
-    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
-  }
-  .assist-l {
-    padding: clamp(28px, 4vw, 48px);
-    background:
-      radial-gradient(600px circle at 0% 0%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 60%),
-      radial-gradient(500px circle at 100% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
-  }
-  .assist-l h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin: 10px 0 14px; }
-  .assist-l p { color: var(--muted); margin: 0; }
-  .assist-r { padding: clamp(28px, 4vw, 48px); display: grid; gap: 18px; }
-  .field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
-  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-  .opt input { position: absolute; opacity: 0; pointer-events: none; }
-  .opt span {
-    display: inline-block; padding: 9px 14px; border-radius: 12px; cursor: pointer; font-size: .9rem;
-    background: var(--surface); border: 1px solid var(--border); transition: all .2s; user-select: none;
-  }
-  .opt input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
-  .opt input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-  .field input[type="text"] {
-    width: 100%; padding: 13px 14px; border-radius: 12px; font: inherit; color: var(--text);
-    background: var(--surface); border: 1px solid var(--border); outline: none;
-  }
-  .field input[type="text"]:focus { border-color: var(--accent); }
-  .preview {
-    font-size: .88rem; color: var(--muted); padding: 12px 14px; border-radius: 12px;
-    background: var(--bg-2); border: 1px solid var(--border); white-space: pre-wrap; min-height: 48px;
-  }
-
-  /* FAQ */
-  .faq { display: grid; gap: 12px; max-width: 860px; margin-inline: auto; }
-  details {
-    border-radius: 16px; background: var(--surface); border: 1px solid var(--border); overflow: hidden;
-    transition: border-color .2s;
-  }
-  details[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-  summary {
-    list-style: none; cursor: pointer; padding: 20px 22px; font-weight: 600; display: flex;
-    justify-content: space-between; align-items: center; gap: 16px;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary .plus { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--surface-2); transition: transform .3s; }
-  details[open] summary .plus { transform: rotate(45deg); color: var(--accent); }
-  details .ans { padding: 0 22px 20px; color: var(--muted); }
-  details .ans p { margin: 0; }
-  @supports (interpolate-size: allow-keywords) {
-    :root { interpolate-size: allow-keywords; }
-    details::details-content { block-size: 0; overflow: clip; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
-    details[open]::details-content { block-size: auto; }
-  }
-
-  /* CTA final */
-  .final {
-    text-align: center; border-radius: 32px; padding: clamp(40px, 7vw, 80px) 24px; position: relative; overflow: hidden;
-    background:
-      radial-gradient(700px circle at 50% -20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
-      linear-gradient(180deg, var(--surface-2), var(--surface));
-    border: 1px solid var(--border);
-  }
-  .final h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin-bottom: 14px; }
-  .final p { color: var(--muted); max-width: 52ch; margin: 0 auto 30px; font-size: 1.08rem; }
-  .phone { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: .02em; margin-top: 22px; }
-
-  footer { padding: 40px 0 110px; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: flex-start; }
-  .foot a { text-decoration: none; }
-  .foot a:hover { color: var(--text); }
-  .disclaimer { max-width: 70ch; margin-top: 20px; font-size: .8rem; opacity: .85; }
-
-  /* WhatsApp flotante */
-  .wa-float {
-    position: fixed; right: 18px; bottom: 18px; z-index: 70;
-    width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--wa); color: #fff; box-shadow: 0 12px 30px -8px rgba(37,211,102,.7);
-    text-decoration: none;
-  }
-  .wa-float::after {
-    content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--wa);
-    animation: ping 2.2s cubic-bezier(0,0,.2,1) infinite;
-  }
-  @keyframes ping { 75%, 100% { transform: scale(1.6); opacity: 0; } }
-
-  /* Revelado al hacer scroll (scroll-driven, con fallback) */
-  .reveal { opacity: 1; }
-  @supports (animation-timeline: view()) {
-    .reveal { animation: rise both ease-out; animation-timeline: view(); animation-range: entry 0% cover 28%; }
-    @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.98); } to { opacity: 1; transform: none; } }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 980px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .c-a, .c-b, .c-c, .c-d, .c-e { grid-column: span 6; }
-    .steps { grid-template-columns: repeat(2, 1fr); }
-    .benefits { grid-template-columns: repeat(2, 1fr); }
-    .docs { grid-template-columns: 1fr; }
-    .tablist { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-    .assist { grid-template-columns: 1fr; }
-    .hero-visual { margin: 10px 8px 30px; }
-    .x-a { grid-column: span 12; grid-row: auto; min-height: 520px; }
-    .x-b, .x-c, .x-d, .x-e { grid-column: span 6; }
-  }
-  @media (max-width: 860px) {
-    .links {
-      position: fixed; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px;
-      padding: 12px 16px 18px; background: var(--bg); border-bottom: 1px solid var(--border);
-      transform: translateY(-120%); transition: transform .3s ease; z-index: -1;
-    }
-    .links.open { transform: none; }
-    .links a { padding: 12px; }
-    .menu-btn { display: grid; }
-    .nav-actions .btn { display: none; }
-  }
-  @media (max-width: 600px) {
-    .who, .steps, .benefits { grid-template-columns: 1fr; }
-    .brand small { display: none; }
-    .hero-cta .btn { flex: 1 1 100%; }
-    .panel { padding: 22px; }
-    .float-badge { left: 8px; bottom: -30px; padding: 10px 14px; }
-    .float-badge .num { font-size: 1.7rem; }
-    .float-badge.b2 { display: none; }
-    .x-a, .x-b, .x-c, .x-d, .x-e { grid-column: span 12; }
-    .cx.photo { min-height: 440px; }
-    .cx.photo.x-a { min-height: 580px; }
-    .cx.photo.x-a > img { object-position: 50% 0 !important; }
-  }
+<style>
+.demo{background:#10231d;color:#fff;font-size:14px}.demo .in{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding-block:6px}
+.seg{display:flex;background:#ffffff1f;border-radius:12px;padding:3px}.seg button{padding:6px 14px;border-radius:9px;font-weight:600;color:#fff}.seg [aria-pressed=true]{background:#fff;color:#10231d}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:grid;grid-template-columns:auto 1fr auto;gap:12px 24px;align-items:center;padding-block:10px}
+.logo{display:flex;gap:10px;align-items:center;color:var(--link);text-decoration:none;font-weight:800;font-size:20px;line-height:1.05;letter-spacing:-.02em}.logo small{display:block;font-weight:500;font-size:13px;letter-spacing:0}
+#q{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+#abrir{display:flex;gap:8px;align-items:center}#abrir b{background:var(--sun);color:#10231d;border-radius:9px;padding:0 8px;font-size:15px}
+@media(max-width:620px){header .in{grid-template-columns:1fr auto}#q{grid-column:1/-1;grid-row:2}}
 </style>
-</head>
-<body>
-  <div class="progress" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="blob b1" aria-hidden="true"></div>
-  <div class="blob b2" aria-hidden="true"></div>
+<div class="demo"><div class="in"><span>Demo de FCS Tech. Productos, precios y pedidos son de ejemplo.</span><div class="seg"><button id="vT" aria-pressed="true">Tienda</button><button id="vD" aria-pressed="false">Vista del dueño</button></div></div></div>
 
-  <!-- ICONOS -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
-    <symbol id="i-piggy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8.5c1 .8 1.6 1.9 1.8 3.1H22v3h-1.6a7 7 0 0 1-2.4 2.6V20h-3v-1.5h-4V20H8v-2.5A6.5 6.5 0 0 1 12 6h3l3-2v4.5Z"/><circle cx="16" cy="11" r=".8" fill="currentColor"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><path d="M16 14h.01"/></symbol>
-    <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5L13 2l1.7 1.7"/><path d="m3 21 6-6"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3"/><path d="m16 7 3 3"/><path d="m18 5 2 2"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/><path d="M3 12h18"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10l-3 7h-4Z"/><circle cx="12" cy="15" r="6"/><path d="m12 12 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.3l2-.3Z"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.8Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
-  </svg>
+<div id="tienda">
+<header><div class="in"><a class="logo" href="#tienda"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" fill="currentColor"><path d="M17 31C5 25 5 12 17 3c12 9 12 22 0 28z"/><path d="M17 31V12M17 20l-5-4M17 24l5-5" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Natural Biovital<small>Tu tienda naturista</small></span></a>
+<input id="q" type="search" placeholder="Buscar colágeno, proteína, vitamina…" aria-label="Buscar productos"><button class="b" id="abrir">Carrito <b id="n">0</b></button></div></header>
 
-  <!-- HEADER -->
-  <header class="top">
-    <div class="wrap nav">
-      <a href="#inicio" class="brand" aria-label="Soluciones de Vivienda Fuerzas Militares — inicio">
-        <img class="brand-logo" src="img/logo.jpg" alt="Logo S.F.M" width="44" height="44">
-        <span>Soluciones de Vivienda<small>Fuerzas Militares</small></span>
-      </a>
-      <nav class="links" id="menu" aria-label="Principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#quien">¿Quién aplica?</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#documentos">Documentos</a>
-        <a href="#campanas">Campañas</a>
-        <a href="#faq">Preguntas</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro">
-          <svg width="18" height="18"><use href="#i-sun"/></svg>
-        </button>
-        <a class="btn btn-wa btn-sm" data-wa href="#">
-          <svg width="18" height="18"><use href="#i-wa"/></svg> WhatsApp
-        </a>
-        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-          <svg width="20" height="20"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
+<style>
+.hero{background:var(--green);color:#fff;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:center;min-height:440px}
+.hero h1{font-size:clamp(36px,5.2vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.03em}.hero p{font-size:18px;margin:16px 0 24px;max-width:38ch}.hero svg{display:block;width:100%;align-self:end}
+.acc{display:flex;flex-wrap:wrap;gap:10px}.hero .b.out{color:#fff}
+.val{background:var(--deep);color:#fff}.val .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;padding-block:18px}.val b{display:block;font-size:17px}.val span{font-size:15px;color:#cfe6dc}
+@media(max-width:680px){.hero .in{grid-template-columns:1fr;padding-top:36px;gap:28px}.val .in{grid-template-columns:1fr}}
+</style>
+<section class="hero"><div class="in"><div><h1>Naturalmente sano y fuerte</h1><p>Proteínas, vitaminas y colágeno con envío a tu casa. Pides aquí y pagas cuando te llega.</p><div class="acc"><a href="#catalogo" class="b sun" style="text-decoration:none">Ver productos</a><button class="b out" id="irM">Comprar por mayor</button></div></div>
+<svg id="estante" viewBox="0 0 640 440" role="img" aria-label="Estante de la tienda lleno de frascos y tarros"></svg></div></section>
+<section class="val"><div class="in"><div><b>Pago contraentrega</b><span>También en línea, si lo prefieres</span></div><div><b>Envíos a todo el país</b><span>Gratis desde $150.000 en este ejemplo</span></div><div><b>Tienda física en Bogotá</b><span>Cl. 12 #13-30</span></div></div></section>
 
-  <main id="inicio">
-    <!-- HERO -->
-    <div class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="pill"><b>INMOBILIARIA</b> Asesoría para la Fuerza Pública</span>
-          <h1>Haz realidad el sueño de tener <span class="grad">vivienda propia</span>.</h1>
-          <p class="lead">
-            Si perteneces a la Fuerza Pública activa o eres pensionado, te orientamos paso a paso en el retiro de tu
-            ahorro de vivienda y cesantías, la compra o mejora de tu hogar y el trámite de tu licencia de conducción.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-wa" data-wa href="#">
-              <svg width="20" height="20"><use href="#i-wa"/></svg> Recibir asesoría inmediata
-            </a>
-            <a class="btn btn-ghost" href="#servicios">Ver servicios <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="audience">
-            <span class="chip"><svg width="16" height="16"><use href="#i-check"/></svg> Miembros activos</span>
-            <span class="chip"><svg width="16" height="16"><use href="#i-check"/></svg> Pensionados</span>
-            <span class="chip"><svg width="16" height="16"><use href="#i-check"/></svg> Atención por WhatsApp</span>
-          </div>
-        </div>
+<style>
+.cat{padding-block:48px}.barra{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}.barra select{height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+#cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}#cats button{padding:8px 16px;border-radius:12px;background:var(--card);font-weight:600}#cats [aria-pressed=true]{background:var(--green);color:#fff}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:24px 18px}
+.p{display:flex;flex-direction:column}.p .foto{background:var(--card);border-radius:18px;padding:14px;width:100%;position:relative}.p .foto svg{display:block;height:170px;margin:auto}.p .foto:hover svg{transform:translateY(-4px)}.p svg{transition:transform .2s}
+.p em{position:absolute;left:12px;top:12px;background:var(--sun);color:#10231d;font-style:normal;font-weight:700;font-size:13px;border-radius:8px;padding:2px 9px}
+.p h3{font-size:17px;line-height:1.25;margin:12px 0 2px}.p span{color:var(--soft);font-size:15px}.p div:last-child{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.p strong{font-size:19px}.p .b{padding:8px 14px}
+@media(max-width:520px){#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.p .foto svg{height:130px}.p div:last-child{flex-direction:column;align-items:stretch}}
+</style>
+<section class="cat in" id="catalogo"><div class="barra"><h2>Productos</h2><label>Ordenar por <select id="orden"><option value="0">Más vendidos</option><option value="1">Menor precio</option><option value="2">Mayor precio</option></select></label></div><div id="cats"></div><div id="lista"></div><p id="nada" hidden>No encontramos ese producto. Prueba con otra palabra o mira todas las categorías.</p></section>
 
-        <div class="hero-visual reveal">
-          <div class="glow-card">
-            <div class="glow-inner">
-              <img src="img/portada.jpg" alt="Logo S.F.M Soluciones Vivienda Fuerzas Militares" width="1536" height="1024" fetchpriority="high">
-            </div>
-          </div>
-          <div class="float-badge">
-            <span class="num">24 h</span>
-            <span class="lbl"><b>Desembolso</b>después de radicar</span>
-          </div>
-          <div class="float-badge b2">
-            <span class="tick"><svg width="14" height="14"><use href="#i-check"/></svg></span>
-            <span class="lbl"><b>Atención personalizada</b></span>
-          </div>
-        </div>
-      </div>
-    </div>
+<style>
+.may{background:var(--sun);color:#10231d}.may .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:52px}.may p{margin:14px 0 20px;font-size:18px;max-width:42ch}.may .b{background:#10231d}
+.esc{display:grid;gap:10px}.esc div{background:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.esc b{font-size:26px;letter-spacing:-.02em}
+footer{background:var(--deep);color:#fff}footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:40px}footer a{color:#fff}footer p{color:#cfe6dc;font-size:15px;margin-top:6px}footer .leg{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:16px;margin:0}
+@media(max-width:680px){.may .in,footer .in{grid-template-columns:1fr}}
+</style>
+<section class="may" id="mayor"><div class="in"><div><h2>¿Vendes por internet? Compra por mayor</h2><p>El descuento se aplica solo en el carrito cuando llevas varias unidades del mismo producto.</p><button class="b" id="probar">Probar con 6 unidades</button></div><div class="esc"><div><span>De 1 a 5 unidades</span><b>Precio normal</b></div><div><span>De 6 a 11 unidades</span><b>15 % menos</b></div><div><span>12 unidades o más</span><b>25 % menos</b></div></div></div></section>
+<footer><div class="in"><div><b>Natural Biovital</b><p>Tienda naturista y cuidado personal. Cl. 12 #13-30, Bogotá.</p></div><div><b>Síguenos</b><p><a href="https://www.instagram.com/natural_biovital">Instagram</a><br><a href="https://www.tiktok.com/@natural_biovital">TikTok</a></p></div><div><b>Compra tranquilo</b><p>Pago contraentrega, cambios y seguimiento de tu pedido por WhatsApp.</p></div><p class="leg">Los suplementos dietarios no son medicamentos ni reemplazan una alimentación equilibrada. Demo diseñado por FCS Tech.</p></div></footer>
+</div>
 
-    <!-- SERVICIOS -->
-    <section id="servicios">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow">Servicios</span>
-          <h2>Todo lo que necesitas para tu vivienda, en un solo lugar</h2>
-          <p>Conoce en qué consiste cada trámite y cómo te acompañamos. Elige el que necesitas y escríbenos directamente.</p>
-        </div>
+<style>
+#dueno{padding-block:36px 64px}.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0 36px}.kpi div{background:var(--card);border-radius:18px;padding:18px 20px}.kpi b{display:block;font-size:clamp(25px,7vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.03em}.kpi .y{background:var(--sun);color:#10231d}
+.dos{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}.dos h3{font-size:22px;margin-bottom:8px}
+.ped,.inv{display:grid;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.ped{grid-template-columns:1fr auto}.ped small,.inv small{color:var(--soft);font-size:14px;display:block}.ped .b{padding:6px 14px;font-size:15px}.ped .fin{color:var(--link);font-weight:700}
+.inv{grid-template-columns:1fr auto}.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.bar i.poco{background:#e2552f}
+.pm{display:flex;align-items:center;gap:4px}.pm button{width:44px;border-radius:10px;background:var(--card);font-weight:700;font-size:18px}.pm b{min-width:30px;text-align:center}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+</style>
+<main id="dueno" class="in" hidden><h2>Tu negocio hoy</h2><p style="color:var(--soft);margin-top:6px">Haz un pedido en la tienda y míralo llegar aquí. Los datos son de ejemplo.</p><div class="kpi" id="kpi"></div><div class="dos"><section><h3>Pedidos</h3><div id="peds"></div></section><section><h3>Inventario</h3><div id="invs"></div></section></div></main>
 
-        <div class="bento">
-          <article class="card c-a reveal">
-            <div class="inner">
-              <div class="ico"><svg width="26" height="26"><use href="#i-piggy"/></svg></div>
-              <h3>Retiro de ahorro de vivienda</h3>
-              <p>Si has venido ahorrando para vivienda durante tu servicio, te orientamos para solicitar el retiro de esos recursos y destinarlos a tu hogar.</p>
-              <ul>
-                <li>Revisión de tu caso y saldo disponible</li>
-                <li>Preparación y radicación de la solicitud</li>
-                <li>Seguimiento hasta el desembolso</li>
-              </ul>
-            </div>
-            <a class="more" data-wa data-service="Retiro de ahorro de vivienda" href="#">Consultar este trámite <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-          </article>
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#07150fb3}
+#car{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100vw);max-width:none}#car[open]{display:flex;flex-direction:column}.cab{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}.cab h3{font-size:22px}.x{font-weight:600;color:var(--link);padding:0 6px}
+#cuerpo{overflow:auto;padding:8px 20px 24px;flex:1}.li{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.li svg{height:62px;display:block;margin:auto}.li small{display:block;color:var(--link);font-weight:600}
+.tot{display:grid;grid-template-columns:1fr auto;gap:6px;padding:16px 0}.tot>:nth-child(even){text-align:right}.tot .g{font-size:22px;font-weight:800}
+form{display:grid;gap:12px}form label{font-weight:600;font-size:15px}form input,form select{display:block;width:100%;height:46px;margin-top:4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;font-weight:400}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}fieldset label{border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center}fieldset input{width:20px;height:20px;margin:0;accent-color:var(--green)}fieldset label:has(:checked){border-color:var(--green)}
+.wa{background:#d8f8cf;color:#10231d;border-radius:4px 18px 18px;padding:14px 16px;white-space:pre-line;margin:14px 0}
+#det{border-radius:22px;width:min(760px,calc(100vw - 24px));max-height:92dvh}.dg{display:grid;grid-template-columns:1fr 1fr}.dg>div:first-child{background:var(--card);display:grid;place-items:center;padding:20px}.dg svg{height:270px;max-width:100%}.dg>div:last-child{padding:26px;display:grid;gap:12px;align-content:center}.dg h3{font-size:28px;line-height:1.1}.dg strong{font-size:28px}.dg dl{margin:0;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.dg dd{margin:0}.dg dt{color:var(--soft)}
+@media(max-width:600px){.dg{grid-template-columns:1fr}.dg svg{height:170px}}
+#av{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10231d;color:#fff;border-radius:12px;padding:12px 20px;font-weight:600;z-index:9;width:max-content;max-width:90vw}
+</style>
+<dialog id="car" aria-label="Carrito"><div class="cab"><h3 id="ct">Tu carrito</h3><button class="x" data-c>Cerrar</button></div><div id="cuerpo"></div></dialog>
+<dialog id="det" aria-label="Producto"><div id="dbox"></div></dialog>
+<div id="av" role="status" hidden></div>
 
-          <article class="card c-b reveal">
-            <div class="inner">
-              <div class="ico"><svg width="26" height="26"><use href="#i-wallet"/></svg></div>
-              <h3>Retiro de cesantías</h3>
-              <p>Las cesantías pueden usarse para comprar, construir o mejorar vivienda. Te ayudamos a organizar los soportes y a radicar el retiro.</p>
-              <ul>
-                <li>Orientación sobre retiro total o parcial</li>
-                <li>Soportes según el destino del dinero</li>
-                <li>Acompañamiento en la radicación</li>
-              </ul>
-            </div>
-            <a class="more" data-wa data-service="Retiro de cesantías" href="#">Consultar este trámite <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-          </article>
-
-          <article class="card c-c reveal">
-            <div class="ico"><svg width="26" height="26"><use href="#i-key"/></svg></div>
-            <h3>Compra de vivienda</h3>
-            <p>Usa tus ahorros y cesantías para adquirir vivienda nueva o usada, con acompañamiento en cada paso.</p>
-            <a class="more" data-wa data-service="Compra de vivienda" href="#">Consultar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-          </article>
-
-          <article class="card c-d reveal">
-            <div class="ico"><svg width="26" height="26"><use href="#i-tools"/></svg></div>
-            <h3>Mejoras de vivienda</h3>
-            <p>Remodela, amplía o repara tu casa. Te orientamos para destinar tus recursos a las mejoras de tu hogar.</p>
-            <a class="more" data-wa data-service="Mejoras de vivienda" href="#">Consultar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-          </article>
-
-          <article class="card c-e reveal">
-            <div class="ico"><svg width="26" height="26"><use href="#i-car"/></svg></div>
-            <h3>Licencia de conducción</h3>
-            <p>Te asesoramos en el trámite de tu licencia de conducción de forma ágil y sin complicaciones.</p>
-            <a class="more" data-wa data-service="Licencia de conducción" href="#">Consultar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUIÉN APLICA -->
-    <section id="quien">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow">¿Quién puede acceder?</span>
-          <h2>Pensado para quienes sirven y sirvieron al país</h2>
-          <p>Nuestros servicios están dirigidos a integrantes de la Fuerza Pública, tanto en servicio activo como en condición de pensionados.</p>
-        </div>
-        <div class="who">
-          <article class="card reveal">
-            <h3><svg width="26" height="26" style="color:var(--accent-2)"><use href="#i-user"/></svg> Personal activo <span class="badge">Activos</span></h3>
-            <p style="margin-top:12px">Oficiales, suboficiales, soldados profesionales y demás integrantes de la Fuerza Pública que se encuentran en servicio activo.</p>
-            <ul>
-              <li>Retiro de ahorro de vivienda y cesantías</li>
-              <li>Compra o mejora de vivienda</li>
-              <li>Licencia de conducción</li>
-            </ul>
-          </article>
-          <article class="card reveal">
-            <h3><svg width="26" height="26" style="color:var(--accent)"><use href="#i-medal"/></svg> Pensionados <span class="badge">Retirados</span></h3>
-            <p style="margin-top:12px">Si ya terminaste tu servicio y cuentas con asignación de retiro o pensión, también podemos orientarte con tus trámites de vivienda.</p>
-            <ul>
-              <li>Revisión de recursos pendientes por retirar</li>
-              <li>Compra o mejora de vivienda</li>
-              <li>Licencia de conducción</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESO -->
-    <section id="proceso">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow">Cómo funciona</span>
-          <h2>Un proceso simple en 4 pasos</h2>
-          <p>Te acompañamos desde el primer mensaje hasta que recibes tu dinero.</p>
-        </div>
-        <ol class="steps" style="list-style:none;padding:0;margin:0">
-          <li class="step reveal">
-            <h3>Escríbenos por WhatsApp</h3>
-            <p>Cuéntanos qué trámite necesitas y si eres activo o pensionado.</p>
-          </li>
-          <li class="step reveal">
-            <h3>Revisamos tu caso</h3>
-            <p>Te explicamos las opciones disponibles y los documentos que debes reunir.</p>
-          </li>
-          <li class="step reveal">
-            <h3>Radicamos la solicitud</h3>
-            <p>Organizamos los soportes y radicamos tu trámite ante la entidad correspondiente.</p>
-          </li>
-          <li class="step reveal">
-            <h3>Recibes tu desembolso</h3>
-            <p>Hacemos seguimiento hasta el desembolso, en 24 horas después de radicar.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- DOCUMENTOS -->
-    <section id="documentos">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow">Prepárate</span>
-          <h2>Documentos que te pueden solicitar</h2>
-          <p>Ten a mano estos documentos para agilizar tu trámite. Selecciona el servicio para ver la lista.</p>
-        </div>
-
-        <div class="docs reveal">
-          <div class="tablist" role="tablist" aria-label="Servicios">
-            <button class="tab" role="tab" aria-selected="true" data-tab="ahorro">Ahorro de vivienda <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="cesantias">Cesantías <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="compra">Compra de vivienda <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="mejoras">Mejoras <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="licencia">Licencia de conducción <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-          </div>
-          <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAMPAÑAS -->
-    <section id="campanas" style="padding-top:0">
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <span>Retiro de ahorro de vivienda</span><span>Retiro de cesantías</span><span>Vivienda 14</span><span>MASVI 8</span><span>Compra de vivienda</span><span>Mejoras de vivienda</span><span>Licencia de conducción</span><span>Desembolso 24 h</span>
-          <span>Retiro de ahorro de vivienda</span><span>Retiro de cesantías</span><span>Vivienda 14</span><span>MASVI 8</span><span>Compra de vivienda</span><span>Mejoras de vivienda</span><span>Licencia de conducción</span><span>Desembolso 24 h</span>
-        </div>
-      </div>
-
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow">Campañas</span>
-          <h2>Tu dinero, tu vivienda, tu futuro</h2>
-          <p>Lo que comunicamos en nuestras redes, ahora en un formato que se adapta a cualquier pantalla.</p>
-        </div>
-
-        <div class="bento-x">
-          <!-- A: foto principal -->
-          <article class="cx photo x-a reveal">
-            <img src="img/equipo-firma.jpg" alt="Miembros de las Fuerzas Militares firmando documentos con una sonrisa" loading="lazy" width="1024" height="629" style="object-position: 50% 70%">
-            <span class="tag"><i></i> Activos y pensionados</span>
-            <div class="tricolor" aria-hidden="true"><b></b><b></b><b></b></div>
-            <h3>Retiro de ahorros y cesantías para la <span class="gold">Fuerza Pública</span> de Colombia</h3>
-            <p>Te acompañamos desde la revisión de tu caso hasta el desembolso, con atención rápida y personalizada.</p>
-            <div><a class="btn btn-wa" data-wa data-service="Retiro de ahorros y cesantías" href="#"><svg width="20" height="20"><use href="#i-wa"/></svg> Consultar mi caso</a></div>
-          </article>
-
-          <!-- B: sueño de vivienda -->
-          <article class="cx mesh x-b reveal">
-            <span class="tag">🏡 Vivienda propia</span>
-            <h3>¡Haz realidad el sueño de tener <span class="gold">vivienda propia</span>!</h3>
-            <ul class="svc">
-              <li><svg width="16" height="16"><use href="#i-check"/></svg> Ahorros de vivienda</li>
-              <li><svg width="16" height="16"><use href="#i-check"/></svg> Retiro de cesantías</li>
-              <li><svg width="16" height="16"><use href="#i-check"/></svg> Mejoras de vivienda</li>
-              <li><svg width="16" height="16"><use href="#i-check"/></svg> Compra de vivienda</li>
-              <li><svg width="16" height="16"><use href="#i-car"/></svg> Licencias de conducción</li>
-            </ul>
-            <div class="bolt"><strong>24 h</strong><span><b>Desembolso</b> después de radicar tu solicitud.</span></div>
-          </article>
-
-          <!-- C: modalidades -->
-          <article class="cx x-c reveal">
-            <span class="tag">💰 Ahorros de vivienda</span>
-            <h3>Solicita tus <span class="gold">ahorros de vivienda</span></h3>
-            <div class="modal-grid">
-              <div class="mode"><small>Modalidad</small><b>14</b><span>Vivienda 14</span></div>
-              <div class="mode"><small>Modalidad</small><b>8</b><span>MASVI 8</span></div>
-            </div>
-            <div class="pills">
-              <span><svg width="14" height="14"><use href="#i-check"/></svg> Sin anticipos</span>
-              <span><svg width="14" height="14"><use href="#i-check"/></svg> Depósitos rápidos</span>
-              <span><svg width="14" height="14"><use href="#i-check"/></svg> Asesoría gratuita</span>
-            </div>
-          </article>
-
-          <!-- D: foto + WhatsApp -->
-          <article class="cx photo x-d reveal">
-            <img src="img/equipo-asesoria.jpg" alt="Integrantes del Ejército y la Policía revisando documentos" loading="lazy" width="1083" height="740" style="object-position: 50% 30%">
-            <span class="tag"><i></i> En línea ahora</span>
-            <h3>¿Tienes dudas? <span class="gold">Escríbenos</span></h3>
-            <a class="wa-bar" data-wa href="#">
-              <span class="wa-ico"><svg width="28" height="28"><use href="#i-wa"/></svg></span>
-              <span><small>Más información por WhatsApp</small><strong>311 873 7916</strong></span>
-            </a>
-          </article>
-
-          <!-- E: asesoría profesional -->
-          <article class="cx x-e reveal">
-            <span class="tag">🎖️ Atención Fuerzas Militares de Colombia</span>
-            <h3>Retiro de cesantías y ahorro con <span class="gold">asesoría profesional</span></h3>
-            <ol class="numlist">
-              <li>Retiro de ahorro de vivienda <svg width="20" height="20"><use href="#i-piggy"/></svg></li>
-              <li>Retiro de cesantías <svg width="20" height="20"><use href="#i-wallet"/></svg></li>
-              <li>Mejoras de vivienda <svg width="20" height="20"><use href="#i-tools"/></svg></li>
-              <li>Licencia de conducción <svg width="20" height="20"><use href="#i-car"/></svg></li>
-            </ol>
-            <div class="cx-foot">
-              <p>¡Te ayudamos a obtener tu dinero de forma ágil!</p>
-              <a class="btn btn-wa btn-sm" data-wa href="#"><svg width="18" height="18"><use href="#i-wa"/></svg> Contáctanos</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="campaign-foot">
-          <a class="btn btn-ghost" href="https://fb.me/8wCIefIUZ" target="_blank" rel="noopener">Ver más en Facebook <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- BENEFICIOS -->
-    <section id="beneficios">
-      <div class="wrap">
-        <div class="sec-head center reveal">
-          <span class="eyebrow">¿Por qué con nosotros?</span>
-          <h2>Asesoría ágil, cercana y transparente</h2>
-        </div>
-        <div class="benefits">
-          <div class="benefit reveal"><div class="ico"><svg width="28" height="28"><use href="#i-bolt"/></svg></div><h3>Rapidez</h3><p>Desembolso en 24 horas después de radicar tu solicitud.</p></div>
-          <div class="benefit reveal"><div class="ico"><svg width="28" height="28"><use href="#i-chat"/></svg></div><h3>Atención por WhatsApp</h3><p>Resuelve tus dudas desde tu celular, estés donde estés.</p></div>
-          <div class="benefit reveal"><div class="ico"><svg width="28" height="28"><use href="#i-user"/></svg></div><h3>Asesoría personalizada</h3><p>Cada caso es distinto: revisamos el tuyo de forma individual.</p></div>
-          <div class="benefit reveal"><div class="ico"><svg width="28" height="28"><use href="#i-file"/></svg></div><h3>Acompañamiento completo</h3><p>Desde la recolección de documentos hasta el desembolso.</p></div>
-          <div class="benefit reveal"><div class="ico"><svg width="28" height="28"><use href="#i-shield"/></svg></div><h3>Especialistas en Fuerza Pública</h3><p>Conocemos los trámites propios de activos y pensionados.</p></div>
-          <div class="benefit reveal"><div class="ico"><svg width="28" height="28"><use href="#i-lock"/></svg></div><h3>Información clara</h3><p>Te explicamos cada paso antes de iniciar, sin letra pequeña.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ASISTENTE -->
-    <section id="contacto">
-      <div class="wrap">
-        <div class="assist reveal">
-          <div class="assist-l">
-            <span class="eyebrow">Asesoría inmediata</span>
-            <h2>Arma tu consulta en segundos</h2>
-            <p>Selecciona tu situación y el trámite que te interesa. Generamos el mensaje por ti para que lo envíes por WhatsApp con un solo toque.</p>
-            <div class="phone">311 873 7916</div>
-            <p style="margin-top:6px;font-size:.9rem">WhatsApp · Pereira, Risaralda · Colombia</p>
-          </div>
-          <form class="assist-r" id="assistForm" novalidate>
-            <div class="field">
-              <label>Soy…</label>
-              <div class="opts">
-                <label class="opt"><input type="radio" name="perfil" value="miembro activo de la Fuerza Pública" checked><span>Activo</span></label>
-                <label class="opt"><input type="radio" name="perfil" value="pensionado de la Fuerza Pública"><span>Pensionado</span></label>
-              </div>
-            </div>
-            <div class="field">
-              <label>Me interesa…</label>
-              <div class="opts">
-                <label class="opt"><input type="checkbox" name="serv" value="Retiro de ahorro de vivienda" checked><span>Ahorro de vivienda</span></label>
-                <label class="opt"><input type="checkbox" name="serv" value="Retiro de cesantías"><span>Cesantías</span></label>
-                <label class="opt"><input type="checkbox" name="serv" value="Compra de vivienda"><span>Compra</span></label>
-                <label class="opt"><input type="checkbox" name="serv" value="Mejoras de vivienda"><span>Mejoras</span></label>
-                <label class="opt"><input type="checkbox" name="serv" value="Licencia de conducción"><span>Licencia</span></label>
-              </div>
-            </div>
-            <div class="field">
-              <label for="nombre">Mi nombre (opcional)</label>
-              <input type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Pérez" autocomplete="name">
-            </div>
-            <div class="field">
-              <label>Vista previa del mensaje</label>
-              <div class="preview" id="preview"></div>
-            </div>
-            <button class="btn btn-wa" type="submit">
-              <svg width="20" height="20"><use href="#i-wa"/></svg> Enviar por WhatsApp
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq">
-      <div class="wrap">
-        <div class="sec-head center reveal">
-          <span class="eyebrow">Preguntas frecuentes</span>
-          <h2>Resolvemos tus dudas</h2>
-        </div>
-        <div class="faq">
-          <details class="reveal" open>
-            <summary>¿Quiénes pueden solicitar la asesoría? <span class="plus"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Integrantes de la Fuerza Pública en servicio activo y pensionados. Escríbenos y revisamos tu caso particular.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>¿En cuánto tiempo recibo el dinero? <span class="plus"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>El desembolso se realiza en 24 horas después de radicar la solicitud. Los tiempos previos (reunir documentos y radicar) dependen de cada caso.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>¿Para qué puedo usar mi ahorro de vivienda o mis cesantías? <span class="plus"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Principalmente para fines de vivienda: comprar, construir o mejorar tu hogar. En la asesoría te explicamos qué destinos aplican en tu caso y qué soportes se requieren.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>¿Puedo hacer todo el proceso por WhatsApp? <span class="plus"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Sí, la atención es rápida y personalizada por WhatsApp. Allí te indicamos los documentos y te acompañamos en cada etapa del trámite.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>¿Qué necesito para empezar? <span class="plus"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Solo escríbenos indicando si eres activo o pensionado y qué trámite te interesa. Con eso te damos la lista exacta de documentos para tu caso.</p></div>
-          </details>
-          <details class="reveal">
-            <summary>¿También ayudan con la licencia de conducción? <span class="plus"><svg width="14" height="14"><use href="#i-plus"/></svg></span></summary>
-            <div class="ans"><p>Sí. Además de los trámites de vivienda, te asesoramos en el proceso de obtención de tu licencia de conducción.</p></div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section>
-      <div class="wrap">
-        <div class="final reveal">
-          <span class="eyebrow">Da el primer paso</span>
-          <h2>¡Escríbenos hoy mismo!</h2>
-          <p>Recibe asesoría inmediata y empieza a construir el hogar que tú y tu familia merecen.</p>
-          <a class="btn btn-wa" data-wa href="#"><svg width="20" height="20"><use href="#i-wa"/></svg> Hablar con un asesor</a>
-          <div class="phone">311 873 7916</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="foot">
-        <a href="#inicio" class="brand">
-          <img class="brand-logo" src="img/logo.jpg" alt="Logo S.F.M" width="44" height="44" loading="lazy">
-          <span>Soluciones de Vivienda<small>Fuerzas Militares</small></span>
-        </a>
-        <div style="display:grid;gap:6px">
-          <span>Pereira, Risaralda — Colombia</span>
-          <a data-wa href="#">WhatsApp: 311 873 7916</a>
-          <a href="https://fb.me/8wCIefIUZ" target="_blank" rel="noopener">Síguenos en Facebook</a>
-        </div>
-      </div>
-      <p class="disclaimer">
-        La información de esta página es de carácter orientativo. Los requisitos, documentos y tiempos de cada trámite
-        pueden variar según la entidad y la situación particular de cada persona; confírmalos con tu asesor.
-      </p>
-      <p class="disclaimer">© <span id="year"></span> Soluciones de Vivienda Fuerzas Militares.</p>
-    </div>
-  </footer>
-
-  <a class="wa-float" data-wa href="#" aria-label="Escríbenos por WhatsApp">
-    <svg width="30" height="30"><use href="#i-wa"/></svg>
-  </a>
-
-<script>
-  const WA_NUMBER = "573118737916";
-  const waLink = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-  const DEFAULT_MSG = "Hola, quiero recibir asesoría sobre sus servicios para la Fuerza Pública.";
-
-  // Enlaces de WhatsApp (con servicio específico si aplica)
-  document.querySelectorAll("[data-wa]").forEach((a) => {
-    const s = a.dataset.service;
-    a.href = waLink(s ? `Hola, quiero información sobre: ${s}.` : DEFAULT_MSG);
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-
-  // Tema claro/oscuro
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("themeBtn");
-  const setIcon = () => {
-    const dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    themeBtn.querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon");
-  };
-  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
-  setIcon();
-  themeBtn.addEventListener("click", () => {
-    const dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    const next = dark ? "light" : "dark";
-    const apply = () => { root.dataset.theme = next; setIcon(); };
-    document.startViewTransition ? document.startViewTransition(apply) : apply();
-    try { localStorage.setItem("theme", next); } catch (e) {}
-  });
-
-  // Menú móvil
-  const menuBtn = document.getElementById("menuBtn");
-  const menu = document.getElementById("menu");
-  menuBtn.addEventListener("click", () => {
-    const open = menu.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-  });
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-    menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
-  }));
-
-  // Efecto de luz que sigue el cursor en tarjetas
-  document.querySelectorAll(".card").forEach((c) => {
-    c.addEventListener("pointermove", (e) => {
-      const r = c.getBoundingClientRect();
-      c.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      c.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  });
-
-  // Documentos por servicio
-  const DOCS = {
-    ahorro: {
-      t: "Retiro de ahorro de vivienda",
-      d: "Documentos que comúnmente se solicitan para este trámite:",
-      l: ["Copia de la cédula de ciudadanía", "Certificado de vinculación o resolución de retiro/pensión", "Certificación bancaria a tu nombre", "Soportes del destino de vivienda (promesa de compraventa, presupuesto de obra, etc.)"]
-    },
-    cesantias: {
-      t: "Retiro de cesantías",
-      d: "Documentos que comúnmente se solicitan para este trámite:",
-      l: ["Copia de la cédula de ciudadanía", "Certificado de vinculación o resolución de retiro/pensión", "Certificación bancaria a tu nombre", "Soporte del uso de las cesantías (compra, construcción o mejora)", "Certificado de libertad y tradición del inmueble, si aplica"]
-    },
-    compra: {
-      t: "Compra de vivienda",
-      d: "Para usar tus recursos en la compra de vivienda, normalmente se requiere:",
-      l: ["Copia de la cédula de ciudadanía", "Promesa de compraventa", "Certificado de libertad y tradición del inmueble", "Datos y documentos del vendedor", "Certificación bancaria"]
-    },
-    mejoras: {
-      t: "Mejoras de vivienda",
-      d: "Para destinar tus recursos a mejoras, normalmente se requiere:",
-      l: ["Copia de la cédula de ciudadanía", "Certificado de libertad y tradición de la vivienda", "Presupuesto de obra o cotización de las mejoras", "Certificación bancaria"]
-    },
-    licencia: {
-      t: "Licencia de conducción",
-      d: "Para el trámite de tu licencia, normalmente se requiere:",
-      l: ["Documento de identidad original", "Inscripción en el RUNT", "Certificado de aptitud física, mental y de coordinación motriz", "Certificado del curso de conducción en un centro autorizado"]
-    }
-  };
-  const panel = document.getElementById("panel");
-  const tabs = document.querySelectorAll(".tab");
-  const renderDocs = (key) => {
-    const s = DOCS[key];
-    panel.innerHTML = `
-      <h3>${s.t}</h3>
-      <p>${s.d}</p>
-      <ul class="checklist">${s.l.map((x) => `<li><span class="tick"><svg width="14" height="14"><use href="#i-check"/></svg></span>${x}</li>`).join("")}</ul>
-      <div class="note"><svg width="18" height="18"><use href="#i-info"/></svg>
-        <span>Lista orientativa. Los documentos exactos dependen de la entidad y de tu caso; tu asesor te confirmará la lista definitiva.</span></div>
-      <a class="btn btn-wa btn-sm" style="margin-top:20px" target="_blank" rel="noopener"
-         href="${waLink(`Hola, quiero confirmar los documentos para: ${s.t}.`)}">
-        <svg width="18" height="18"><use href="#i-wa"/></svg> Confirmar mis documentos</a>`;
-  };
-  tabs.forEach((tab) => tab.addEventListener("click", () => {
-    tabs.forEach((t) => t.setAttribute("aria-selected", t === tab));
-    const go = () => renderDocs(tab.dataset.tab);
-    document.startViewTransition ? document.startViewTransition(go) : go();
-  }));
-  renderDocs("ahorro");
-
-  // Asistente de consulta
-  const form = document.getElementById("assistForm");
-  const preview = document.getElementById("preview");
-  const buildMsg = () => {
-    const fd = new FormData(form);
-    const nombre = (fd.get("nombre") || "").trim();
-    const perfil = fd.get("perfil");
-    const servs = fd.getAll("serv");
-    let m = `Hola${nombre ? ", mi nombre es " + nombre : ""}. Soy ${perfil}`;
-    m += servs.length ? ` y me interesa recibir asesoría sobre: ${servs.join(", ")}.` : ` y quiero recibir asesoría.`;
-    return m;
-  };
-  const update = () => { preview.textContent = buildMsg(); };
-  form.addEventListener("input", update);
-  form.addEventListener("change", update);
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    window.open(waLink(buildMsg()), "_blank", "noopener");
-  });
-  update();
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-</body>
-</html>
+<script>{
+const $=i=>document.getElementById(i),pesos=n=>'$'+Math.round(n).toLocaleString('es-CO'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS=['Proteínas','Vitaminas','Colágeno','Piel, cabello y uñas','Control de peso','Cuidado personal'];
+// id, nombre, presentación, categoría, precio, inventario, forma, color, tapa, destacado
+const P=[['Proteína de suero vainilla','Tarro de 2 libras',0,129900,14,'tarro','#f2d9a0','#10231d','Más vendido'],['Colágeno hidrolizado','Tarro de 500 g',2,68900,22,'tarro','#f28fa6','#fff','Más vendido'],['Vitamina C 1000 mg','Frasco de 100 tabletas',1,34900,31,'frasco','#ff9d2e','#fff',''],['Biotina con zinc','Frasco de 60 cápsulas',3,42900,9,'frasco','#b98ad6','#fff',''],['Proteína vegetal cacao','Tarro de 1 libra',0,89900,6,'tarro','#7a4b34','#c8e08a','Nuevo'],['Omega 3','Frasco de 90 cápsulas',1,52900,18,'frasco','#ffcf45','#177a60',''],['Colágeno bebible frutos rojos','Botella de 500 ml',2,45900,12,'botella','#c23a55','#fff',''],['Aceite de romero','Gotero de 30 ml',3,28900,25,'gotero','#8a5a2b','#10231d',''],['Té verde','Caja de 25 sobres',4,16900,40,'caja','#7fb069','#fff',''],['Fibra de linaza y piña','Tarro de 450 g',4,38900,4,'tarro','#ffd84f','#177a60',''],['Magnesio en polvo','Tarro de 300 g',1,47900,16,'tarro','#5fb3d9','#fff',''],['Jabón de avena y miel','Barra de 100 g',5,12900,33,'caja','#e6b980','#fff',''],['Crema de caléndula','Pote de 120 g',5,24900,3,'pote','#ffa53d','#fff',''],['Creatina monohidratada','Tarro de 300 g',0,79900,11,'tarro','#e2552f','#10231d',''],['Champú de sábila','Botella de 400 ml',5,26900,19,'botella','#6cc3a0','#10231d',''],['Multivitamínico diario','Frasco de 60 tabletas',1,39900,27,'frasco','#e2552f','#fff','']].map((a,i)=>({id:i,n:a[0],d:a[1],c:a[2],p:a[3],s:a[4],f:a[5],k:a[6],t:a[7],e:a[8]}));
+const hoja=(x,y,s,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C-14-9-14-26 0-38 14-26 14-9 0 0z" fill="${c}"/><path d="M-3 2C-20 2-28-9-29-22-14-22-4-12-3 2zM3 2C20 2 28-9 29-22 14-22 4-12 3 2z" fill="${c}" opacity=".8"/></g>`;
+const oscuro=c=>{const n=parseInt(c.slice(1).padEnd(6,c.slice(1)),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<130};
+const F={tarro:['M32 58h96q10 0 10 12v112q0 14-14 14H36q-14 0-14-14V70q0-12 10-12z','M28 26h104q6 0 6 6v26H22V32q0-6 6-6z',[22,96,116,66]],frasco:['M46 62h68q16 4 16 24v96q0 14-14 14H44q-14 0-14-14V86q0-20 16-24z','M46 28h68q5 0 5 5v29H41V33q0-5 5-5z',[30,104,100,62]],botella:['M64 50h32v20q26 8 26 34v80q0 12-12 12H50q-12 0-12-12v-80q0-26 26-34z','M60 22h40v28H60z',[38,112,84,58]],gotero:['M50 88h60q10 0 10 12v84q0 12-12 12H52q-12 0-12-12v-84q0-12 10-12z','M62 60h36v28H62zM70 22q10-10 20 0v38H70z',[40,116,80,52]],caja:['M26 66h108v130H26z','M26 66l12-20h108l-12 20zM134 66l12-20v126l-12 24z',[26,92,108,70]],pote:['M24 112h112v62q0 22-22 22H46q-22 0-22-22z','M20 82h120q4 0 4 5v25H16V87q0-5 4-5z',[24,126,112,44]]};
+let g=0;const dib=(p,x='')=>{const[b,t,[X,Y,W,H]]=F[p.f],i='r'+g++,et=oscuro(p.k)?'#fff':'#0c4839',ho=oscuro(p.k)?p.k:'#fff';return`<svg viewBox="0 0 160 210" ${x} aria-hidden="true"><defs><clipPath id="${i}"><path d="${b}"/></clipPath></defs><ellipse cx="82" cy="198" rx="66" ry="8" fill="#000" opacity=".16"/><path d="${t}" fill="${p.t}"/><path d="${t}" fill="#0b2a20" opacity=".12"/><path d="${b}" fill="${p.k}"/><g clip-path="url(#${i})"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="${et}"/>${hoja(X+W/2,Y+H*.62,H/80,ho)}<rect x="${X+W*.25}" y="${Y+H*.74}" width="${W*.5}" height="5" rx="2.5" fill="${ho}" opacity=".75"/><path d="M112 0h60v210h-60z" fill="#000" opacity=".13"/><path d="M34 0h12v210H34z" fill="#fff" opacity=".28"/></g></svg>`};
+let S={car:{},peds:[{id:1043,n:'Paola Ríos',c:'Medellín',t:122800,i:'1 Colágeno hidrolizado, 1 Fibra de linaza y piña',pg:'Contraentrega',e:0},{id:1042,n:'Suplementos JM',c:'Cali',t:351390,i:'6 Colágeno hidrolizado (por mayor)',pg:'En línea',e:1},{id:1041,n:'Hernán Díaz',c:'Bogotá',t:137900,i:'1 Proteína de suero vainilla',pg:'Contraentrega',e:3}],st:P.map(p=>p.s),v:'t'},cat=-1,paso=0,ult=null;
+const EST=['Nuevo','Empacado','Enviado','Entregado'],ACC=['Marcar empacado','Marcar enviado','Marcar entregado'];
+const pu=(p,q)=>p.p*(q>=12?.75:q>=6?.85:1),its=()=>Object.entries(S.car).map(([i,q])=>({p:P[i],q})),sub=()=>its().reduce((a,{p,q})=>a+pu(p,q)*q,0),env=c=>sub()>=150000?0:c==='Bogotá'?8000:15000;
+const avisar=m=>{$('av').textContent=m;$('av').hidden=false;clearTimeout(avisar.t);avisar.t=setTimeout(()=>$('av').hidden=true,2200)};
+const poner=(i,q)=>{q=Math.min(q,S.st[i]);if(q<1)delete S.car[i];else S.car[i]=q;cuenta()};
+const cuenta=()=>$('n').textContent=its().reduce((a,x)=>a+x.q,0);
+function lista(){const t=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let l=P.filter(p=>(cat<0||p.c===cat)&&lim(p.n+' '+CATS[p.c]+' '+p.d).includes(t));const o=$('orden').value;if(o>0)l=[...l].sort((a,b)=>o==1?a.p-b.p:b.p-a.p);
+$('cats').innerHTML=['Todos',...CATS].map((c,i)=>`<button data-k="${i-1}" aria-pressed="${cat===i-1}">${c}</button>`).join('');
+$('lista').innerHTML=l.map(p=>`<article class="p"><button class="foto" data-v="${p.id}" aria-label="Ver ${p.n}">${dib(p)}${S.st[p.id]<1?'<em>Agotado</em>':S.st[p.id]<5?`<em>Quedan ${S.st[p.id]}</em>`:p.e?`<em>${p.e}</em>`:''}</button><h3>${p.n}</h3><span>${p.d}</span><div><strong>${pesos(p.p)}</strong><button class="b" data-a="${p.id}" ${S.st[p.id]<1?'disabled':''}>Agregar</button></div></article>`).join('');$('nada').hidden=l.length>0}
+function ver(i){const p=P[i];$('dbox').innerHTML=`<div class="cab"><span>${CATS[p.c]}</span><button class="x" data-c>Cerrar</button></div><div class="dg"><div>${dib(p)}</div><div><h3>${p.n}</h3><span>${p.d}</span><strong>${pesos(p.p)}</strong><dl><dt>Por mayor</dt><dd>${pesos(p.p*.85)} desde 6 unidades</dd><dt>Disponibles</dt><dd>${S.st[i]}</dd><dt>Invima</dt><dd>Aquí va el registro o notificación sanitaria del producto</dd><dt>Modo de uso</dt><dd>Aquí va lo que dice la etiqueta</dd></dl><button class="b" data-a="${i}">Agregar al carrito</button></div></div>`;$('det').showModal()}
+function carro(){const l=its(),C=$('cuerpo');$('ct').textContent=['Tu carrito','Datos de entrega','Pedido recibido'][paso];
+if(paso===2){C.innerHTML=`<h3 style="margin-top:16px;font-size:24px">Gracias, ${esc(ult.n.split(' ')[0])}</h3><p>Tu pedido ${ult.id} quedó registrado. Así le llega el aviso a la tienda por WhatsApp:</p><div class="wa">${esc(`Nuevo pedido ${ult.id}\n${ult.i}\nTotal: ${pesos(ult.t)} (${ult.pg})\nEntregar a: ${ult.n}, ${ult.c}`)}</div><p style="color:var(--soft);font-size:15px;margin-bottom:16px">Esto es un demo: no se envió ningún mensaje ni se cobró nada.</p><button class="b" data-d>Ver el pedido como dueño</button>`;return}
+if(!l.length){C.innerHTML='<p style="padding:32px 0 16px">Tu carrito está vacío.</p><button class="b" data-c>Ver productos</button>';return}
+const tot=c=>`<div class="tot"><span>Productos</span><span>${pesos(sub())}</span><span>Envío a ${esc(c)}</span><span>${env(c)?pesos(env(c)):'Gratis'}</span><span class="g">Total</span><span class="g" id="gt">${pesos(sub()+env(c))}</span></div>`;
+if(paso===0)C.innerHTML=l.map(({p,q})=>`<div class="li">${dib(p)}<div><b>${p.n}</b><div>${pesos(pu(p,q)*q)}</div>${q>=6?`<small>Por mayor: ${q>=12?25:15} % menos</small>`:''}</div><div class="pm"><button data-m="${p.id}" aria-label="Quitar uno">−</button><b>${q}</b><button data-s="${p.id}" aria-label="Agregar uno">+</button></div></div>`).join('')+tot('Bogotá')+'<button class="b" data-p style="width:100%">Continuar con la entrega</button>';
+else{C.innerHTML=`<form id="fo"><p style="color:var(--soft);font-size:15px;margin-top:8px">Datos inventados para el demo. No escribas datos reales.</p><label>Nombre<input id="fn" required value="Laura Gómez"></label><label>Celular<input id="ft" required inputmode="tel" value="300 555 0142"></label><label>Ciudad<select id="fc">${['Bogotá','Medellín','Cali','Barranquilla','Bucaramanga','Otra ciudad'].map(c=>`<option>${c}</option>`).join('')}</select></label><label>Dirección<input id="fd" required value="Calle 45 # 10-20"></label><fieldset><label><input type="radio" name="pg" value="Contraentrega" checked>Pago al recibir</label><label><input type="radio" name="pg" value="En línea">Pago en línea</label></fieldset><div id="ft2">${tot('Bogotá')}</div><button class="b">Hacer pedido</button><button type="button" class="x" data-b>Volver al carrito</button></form>`;
+$('fc').onchange=e=>$('ft2').innerHTML=tot(e.target.value);
+$('fo').onsubmit=e=>{e.preventDefault();const c=$('fc').value;ult={id:Math.max(...S.peds.map(p=>p.id))+1,n:$('fn').value.trim()||'Cliente',c,t:sub()+env(c),i:its().map(({p,q})=>q+' '+p.n+(q>=6?' (por mayor)':'')).join(', '),pg:document.querySelector('[name=pg]:checked').value,e:0};S.peds.unshift(ult);its().forEach(({p,q})=>S.st[p.id]-=q);S.car={};paso=2;todo();carro()}}}
+function dueno(){const poco=S.st.filter(s=>s<5).length;$('kpi').innerHTML=[['Ventas de hoy',pesos(S.peds.reduce((a,p)=>a+p.t,0)),''],['Pedidos',S.peds.length,''],['Por despachar',S.peds.filter(p=>p.e<2).length,'y'],['Por agotarse',poco,'']].map(k=>`<div class="${k[2]}">${k[0]}<b>${k[1]}</b></div>`).join('');
+$('peds').innerHTML=S.peds.map((p,i)=>`<div class="ped"><div><b>${p.id} · ${esc(p.n)}, ${esc(p.c)}</b><small>${esc(p.i)}</small><small>${pesos(p.t)} · ${p.pg} · ${EST[p.e]}</small></div>${p.e<3?`<button class="b ${p.e?'out':''}" data-e="${i}">${ACC[p.e]}</button>`:'<span class="fin">Entregado</span>'}</div>`).join('');
+$('invs').innerHTML=P.map(p=>p).sort((a,b)=>S.st[a.id]-S.st[b.id]).map(p=>{const s=S.st[p.id];return`<div class="inv"><div><b>${p.n}</b><small>${s<1?'Agotado':s<5?'Quedan pocas, toca pedir':'Con inventario'}</small></div><div class="pm"><button data-im="${p.id}" aria-label="Restar a ${p.n}">−</button><b>${s}</b><button data-is="${p.id}" aria-label="Sumar a ${p.n}">+</button></div><div class="bar"><i class="${s<5?'poco':''}" style="width:${Math.min(100,s*2.5)}%"></i></div></div>`}).join('')}
+function vista(v){S.v=v;$('tienda').hidden=v==='d';$('dueno').hidden=v!=='d';$('vT').setAttribute('aria-pressed',v!=='d');$('vD').setAttribute('aria-pressed',v==='d')}
+function todo(){lista();cuenta();dueno();vista(S.v);}
+$('estante').innerHTML='<path d="M20 0h600v440H20z" fill="#0c4839"/><path d="M20 0h600v14H20z" fill="#083529"/>'+[[1,2,3,5,6],[0,7,10,13,12]].map((f,r)=>{const y=r*212;return f.map((i,k)=>dib(P[i],`x="${36+k*114}" y="${y+18}" width="126" height="166"`)).join('')+`<path d="M8 ${y+174}h624v20H8z" fill="#ffc533"/><path d="M8 ${y+194}h624v10H8z" fill="#c98f12"/>`}).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+if('k'in d){cat=+d.k;lista()}else if('v'in d)ver(+d.v);else if('a'in d){const i=+d.a,a=S.car[i]||0;if(a>=S.st[i])return avisar('No hay más unidades disponibles');poner(i,a+1);$('det').close();avisar(P[i].n+' está en tu carrito')}
+else if('m'in d){poner(+d.m,S.car[d.m]-1);carro()}else if('s'in d){if(S.car[d.s]>=S.st[d.s])avisar('No hay más unidades disponibles');poner(+d.s,S.car[d.s]+1);carro()}else if('c'in d){$('car').close();$('det').close()}else if('p'in d){paso=1;carro()}else if('b'in d){paso=0;carro()}
+else if('d'in d){$('car').close();vista('d');scrollTo(0,0)}else if('e'in d){S.peds[d.e].e++;dueno()}else if('im'in d){S.st[d.im]=Math.max(0,S.st[d.im]-1);if(S.car[d.im])poner(+d.im,S.car[d.im]);dueno();lista()}else if('is'in d){S.st[d.is]++;dueno();lista()}});
+$('abrir').onclick=()=>{paso=0;carro();$('car').showModal()};$('vT').onclick=()=>{vista('t');scrollTo(0,0)};$('vD').onclick=()=>{dueno();vista('d');scrollTo(0,0)};
+$('q').oninput=()=>{lista();$('catalogo').scrollIntoView()};$('orden').onchange=lista;$('irM').onclick=()=>$('mayor').scrollIntoView();
+$('probar').onclick=()=>{poner(1,Math.max(6,S.car[1]||0));paso=0;carro();$('car').showModal()};
+const ini=d=>{if(d?.peds)S=d;todo()};ini();
+}</script></body></html>
