@@ -24,14 +24,14 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 6px #0000001f}
 header .in{display:flex;align-items:center;gap:12px 28px;min-height:92px}
 .logo img{width:210px;height:auto}
-.nav{display:flex;gap:4px;margin-inline:auto;align-items:center}.nav>a,.nav>button,.nav summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 9px;font-size:18px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap}.nav summary::-webkit-details-marker{display:none}.nav summary::after,.nav>button::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.nav>*:hover,.nav summary:hover{color:var(--link)}
+.nav{display:flex;flex:none;gap:4px;margin-inline:auto;align-items:center}.nav>a,.nav>button,.nav summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 9px;font-size:16px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap}.nav summary::-webkit-details-marker{display:none}.nav summary::after,.nav>button::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.nav>*:hover,.nav summary:hover{color:var(--link)}
 .nav details{position:relative}.nav details ul{position:absolute;left:0;top:100%;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px #00000024;padding:8px}.nav li a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;color:var(--ink);text-decoration:none}.nav li a:hover{background:var(--card);color:var(--link)}
 .busca{position:relative;width:230px}.busca svg{position:absolute;left:12px;top:12px;pointer-events:none}#q{width:100%;height:46px;border:1px solid #8b8b86;border-radius:999px;background:#fff;padding:0 14px 0 42px;font-size:16px}
 .ico{display:flex;align-items:center;gap:2px}.ico a,.ico button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);position:relative}.ico a:hover,.ico button:hover{color:var(--link)}#n{position:absolute;right:0;top:1px;min-width:20px;height:20px;border-radius:10px;background:var(--green);color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0 5px;font-weight:700}
 #menuM{display:none}
 .cinta{overflow:hidden;white-space:nowrap;padding:16px 0;font-size:18px}.cinta div{display:inline-flex;animation:cinta 40s linear infinite}.cinta span{padding-right:44px}@keyframes cinta{to{transform:translateX(-50%)}}
-@media(max-width:1240px){.busca{width:190px}.nav>a,.nav>button,.nav summary{font-size:16px;padding:0 6px}header .in{gap:12px 16px}.logo img{width:180px}}
-@media(max-width:1080px){.nav{display:none}#menuM{display:grid}header .in{flex-wrap:wrap;padding-block:10px;gap:8px 12px}.busca{order:3;width:100%}.ico{margin-left:auto}.logo img{width:180px}}
+@media(max-width:1360px){.busca{width:190px}.nav>a,.nav>button,.nav summary{font-size:15px;padding:0 6px}header .in{gap:12px 16px}.logo img{width:180px}}
+@media(max-width:1160px){.nav{display:none}#menuM{display:grid}header .in{flex-wrap:wrap;padding-block:10px;gap:8px 12px}.busca{order:3;width:100%}.ico{margin-left:auto}.logo img{width:180px}}
 @media(max-width:400px){.logo img{width:150px}.red{display:none!important}}
 /* Inicio */
 .hero{background:radial-gradient(90% 120% at 78% 20%,#3d6a35 0,#1f4422 45%,#10240f 100%);color:#fff;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;min-height:520px;padding-inline:max(20px,6.5vw)}
@@ -126,7 +126,7 @@ form .ok{display:flex;gap:10px;align-items:center;font-weight:500}form .ok input
 <a id="wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4A8.500 8.500 0 1 1 8.300 19z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.7-1.700-2-1-.9.900a6 6 0 0 1-2.500-2.500l.9-.9-1-2z" fill="currentColor" stroke="none"/></svg></a>
 <div id="av" role="status" hidden></div>
 
-<script src="catalogo.js"></script>
+<script src="catalogo.js?v=2"></script>
 <script>{
 // Datos de la tienda. whatsapp: indicativo y número sin espacios (57300…). Vacío = no se reciben pedidos en línea.
 // mayor: unidades del mismo producto desde las que se cobra el precio por mayor.
