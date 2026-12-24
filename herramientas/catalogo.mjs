@@ -131,8 +131,11 @@ for (const f of filas) {
   const c = categoria(limpio, sec, d), prod = [n, d, marcas.indexOf(ma), c, forma(f.nom + (sec.includes('BLISTER') ? ' BLISTER' : ''), d, c), p, m];
   visto.set(k, prod); productos.push(prod);
 }
+// Fotos: herramientas/fotos.json relaciona nombre|presentación|marca con un archivo de img/p/.
+const FOTOS = JSON.parse(fs.readFileSync('herramientas/fotos.json', 'utf8'));
+for (const p of productos) { const f = FOTOS[[p[0], p[1], marcas[p[2]]].join('|')]; if (f) p.push(f); }
 fs.writeFileSync('catalogo.js', `// Generado por herramientas/catalogo.mjs. No lo edites a mano.
-// productos: nombre, presentación, marca, categoría, forma, precio cliente, precio por mayor
+// productos: nombre, presentación, marca, categoría, forma, precio cliente, precio por mayor, foto (img/p/)
 const CATALOGO={cats:${JSON.stringify(CATS)},marcas:${JSON.stringify(marcas)},productos:[\n${productos.map(p => JSON.stringify(p)).join(',\n')}\n]};\n`);
 fs.writeFileSync('catalogo-revisar.csv', '\ufeff' + [['Página', 'Sección', 'Producto', 'Precio mayor', 'Precio cliente', 'Motivo'], ...revisar].map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(';')).join('\r\n'));
 console.log(`${productos.length} productos, ${marcas.length - 1} marcas, ${revisar.length} filas por revisar`);

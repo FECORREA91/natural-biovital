@@ -6,15 +6,18 @@ Tienda en línea de una tienda naturista de Bogotá: suplementos, vitaminas y cu
 
 ## Estado
 
-- Demo sin servidor: los pedidos no le llegan a nadie y no se cobra nada.
-- El catálogo y los precios son los de la lista 2026 del cliente. Los costos de envío, los pedidos iniciales y el mínimo de 6 unidades para el precio por mayor son supuestos.
-- Falta definir: WhatsApp, envíos, pagos, registros Invima, fotos y políticas de cambios y de datos.
+- Tienda real, sin servidor. El pedido se arma en la página y el cliente lo envía por WhatsApp; no hay cobros en línea.
+- Mientras `TIENDA.whatsapp` esté vacío no se reciben pedidos, y la página conserva `noindex`. Quita `noindex` al lanzar.
+- Catálogo y precios de la lista 2026. El mínimo de 6 unidades para el precio por mayor está por confirmar.
+- Falta definir: WhatsApp, tarifas de envío, registros Invima, fotos faltantes y políticas de cambios y de datos.
 
 ## Archivos
 
-- `index.html`: toda la tienda (diseño, páginas, carrito y vista del dueño). La configuración está en `TIENDA`.
+- `index.html`: toda la tienda (diseño, páginas y carrito). La configuración está en `TIENDA`.
 - `catalogo.js`: productos y precios. Se genera; no se edita a mano.
 - `herramientas/catalogo.mjs`: convierte el PDF de precios en `catalogo.js`. Ahí se corrigen nombres, categorías y exclusiones.
+- `herramientas/fotos.json`: relaciona `nombre|presentación|marca` con su foto en `img/p/`. Si cambias un nombre, cámbialo también ahí.
+- `img/p/`: fotos recortadas del catálogo 2026 del cliente. Los productos sin foto usan una ilustración.
 - `catalogo-revisar.csv`: filas sin publicar y su motivo. No va a git.
 - `.claude/`: agentes, skills y reglas. No va a git.
 
