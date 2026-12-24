@@ -5,3 +5,6 @@
 instagram-contenido.md
 # Imágenes descargadas de Facebook que la página no usa
 img/foto-*.jpg
+# Filas de la lista de precios que faltan por revisar, y dependencias del convertidor
+catalogo-revisar.csv
+node_modules/

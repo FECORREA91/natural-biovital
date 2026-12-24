@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo tienda Natural Biovital</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Demo de tienda online preparado por FCS Tech. Productos y precios de ejemplo.">
+<meta name="description" content="Demo de la tienda online de Natural Biovital, preparado por FCS Tech.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1714);--ink:light-dark(#10231d,#eef6f2);--soft:light-dark(#4d625a,#a9bfb6);--line:light-dark(#d9e5df,#26382f);--card:light-dark(#edf6f1,#15241e);--green:#177a60;--deep:#0c4839;--link:light-dark(#11684f,#7fd6b8);--sun:#ffc533}
@@ -25,55 +25,100 @@ header .in{display:grid;grid-template-columns:auto 1fr auto;gap:12px 24px;align-
 .logo{display:flex;gap:10px;align-items:center;color:var(--link);text-decoration:none;font-weight:800;font-size:20px;line-height:1.05;letter-spacing:-.02em}.logo small{display:block;font-weight:500;font-size:13px;letter-spacing:0}
 #q{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
 #abrir{display:flex;gap:8px;align-items:center}#abrir b{background:var(--sun);color:#10231d;border-radius:9px;padding:0 8px;font-size:15px}
+.menu{border-bottom:1px solid var(--line)}.menu .in{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none}.menu a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:46px;display:flex;align-items:center;border-bottom:3px solid transparent}@media(min-width:900px){.menu .in{flex-wrap:wrap;gap:0 20px;padding-block:2px}.menu a{min-height:40px}}.menu a:hover{color:var(--link)}.menu a[aria-current]{color:var(--link);border-color:var(--green)}
+.b{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}.b:disabled{background:var(--line);color:var(--soft);cursor:not-allowed}
+.salto{position:absolute;left:-9999px}.salto:focus{left:12px;top:12px;z-index:20;background:var(--sun);color:#10231d;padding:10px 16px;border-radius:12px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.06;font-weight:800;letter-spacing:-.025em}h1:focus{outline:none}
 @media(max-width:620px){header .in{grid-template-columns:1fr auto}#q{grid-column:1/-1;grid-row:2}}
 </style>
-<div class="demo"><div class="in"><span>Demo de FCS Tech. Productos, precios y pedidos son de ejemplo.</span><div class="seg"><button id="vT" aria-pressed="true">Tienda</button><button id="vD" aria-pressed="false">Vista del dueño</button></div></div></div>
+<a class="salto" href="#contenido" id="salto">Ir al contenido</a>
+<div class="demo"><div class="in"><span>Demo de FCS Tech. Catálogo y precios de la lista 2026. Envíos y pedidos son de ejemplo.</span><div class="seg"><button id="vT" aria-pressed="true">Tienda</button><button id="vD" aria-pressed="false">Vista del dueño</button></div></div></div>
 
 <div id="tienda">
-<header><div class="in"><a class="logo" href="#tienda"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" fill="currentColor"><path d="M17 31C5 25 5 12 17 3c12 9 12 22 0 28z"/><path d="M17 31V12M17 20l-5-4M17 24l5-5" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Natural Biovital<small>Tu tienda naturista</small></span></a>
-<input id="q" type="search" placeholder="Buscar colágeno, proteína, vitamina…" aria-label="Buscar productos"><button class="b" id="abrir">Carrito <b id="n">0</b></button></div></header>
+<header><div class="in"><a class="logo" href="#/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" fill="currentColor"><path d="M17 31C5 25 5 12 17 3c12 9 12 22 0 28z"/><path d="M17 31V12M17 20l-5-4M17 24l5-5" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Natural Biovital<small>Tu tienda naturista</small></span></a>
+<input id="q" type="search" placeholder="Buscar por producto o marca…" aria-label="Buscar productos"><button class="b" id="abrir">Carrito <b id="n">0</b></button></div></header>
+<nav class="menu" aria-label="Categorías"><div class="in" id="menu"></div></nav>
+</div>
 
+<main id="contenido" tabindex="-1" style="outline:none">
 <style>
 .hero{background:var(--green);color:#fff;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:center;min-height:440px}
 .hero h1{font-size:clamp(36px,5.2vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.03em}.hero p{font-size:18px;margin:16px 0 24px;max-width:38ch}.hero svg{display:block;width:100%;align-self:end}
 .acc{display:flex;flex-wrap:wrap;gap:10px}.hero .b.out{color:#fff}
 .val{background:var(--deep);color:#fff}.val .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;padding-block:18px}.val b{display:block;font-size:17px}.val span{font-size:15px;color:#cfe6dc}
 @media(max-width:680px){.hero .in{grid-template-columns:1fr;padding-top:36px;gap:28px}.val .in{grid-template-columns:1fr}}
+.sec{padding-block:48px 0}.barra{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:20px}.barra>a{color:var(--link);font-weight:700;min-height:44px;display:flex;align-items:center}
+.marcas{display:flex;flex-wrap:wrap;gap:8px}.marcas a{background:var(--card);border-radius:10px;padding:0 14px;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:600}.marcas a:hover{color:var(--link);text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.tiles a{background:var(--card);border-radius:18px;padding:16px 10px;text-align:center;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.2}.tiles svg{display:block;height:104px;margin:0 auto 10px;max-width:100%;transition:transform .2s}.tiles a:hover svg{transform:translateY(-4px)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="hero"><div class="in"><div><h1>Naturalmente sano y fuerte</h1><p>Proteínas, vitaminas y colágeno con envío a tu casa. Pides aquí y pagas cuando te llega.</p><div class="acc"><a href="#catalogo" class="b sun" style="text-decoration:none">Ver productos</a><button class="b out" id="irM">Comprar por mayor</button></div></div>
+<div id="pInicio" class="pag">
+<section class="hero"><div class="in"><div><h1>Naturalmente sano y fuerte</h1><p>Proteínas, vitaminas y colágeno con envío a tu casa. Pides aquí y pagas cuando te llega.</p><div class="acc"><a href="#/catalogo" class="b sun">Ver productos</a><button class="b out" id="irM">Comprar por mayor</button></div></div>
 <svg id="estante" viewBox="0 0 640 440" role="img" aria-label="Estante de la tienda lleno de frascos y tarros"></svg></div></section>
-<section class="val"><div class="in"><div><b>Pago contraentrega</b><span>También en línea, si lo prefieres</span></div><div><b>Envíos a todo el país</b><span>Gratis desde $150.000 en este ejemplo</span></div><div><b>Tienda física en Bogotá</b><span>Cl. 12 #13-30</span></div></div></section>
-
-<style>
-.cat{padding-block:48px}.barra{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}.barra select{height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
-#cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}#cats button{padding:8px 16px;border-radius:12px;background:var(--card);font-weight:600}#cats [aria-pressed=true]{background:var(--green);color:#fff}
-#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:24px 18px}
-.p{display:flex;flex-direction:column}.p .foto{background:var(--card);border-radius:18px;padding:14px;width:100%;position:relative}.p .foto svg{display:block;height:170px;margin:auto}.p .foto:hover svg{transform:translateY(-4px)}.p svg{transition:transform .2s}
-.p em{position:absolute;left:12px;top:12px;background:var(--sun);color:#10231d;font-style:normal;font-weight:700;font-size:13px;border-radius:8px;padding:2px 9px}
-.p h3{font-size:17px;line-height:1.25;margin:12px 0 2px}.p span{color:var(--soft);font-size:15px}.p div:last-child{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.p strong{font-size:19px}.p .b{padding:8px 14px}
-@media(max-width:520px){#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.p .foto svg{height:130px}.p div:last-child{flex-direction:column;align-items:stretch}}
-</style>
-<section class="cat in" id="catalogo"><div class="barra"><h2>Productos</h2><label>Ordenar por <select id="orden"><option value="0">Más vendidos</option><option value="1">Menor precio</option><option value="2">Mayor precio</option></select></label></div><div id="cats"></div><div id="lista"></div><p id="nada" hidden>No encontramos ese producto. Prueba con otra palabra o mira todas las categorías.</p></section>
-
+<section class="val"><div class="in"><div><b>Pago contraentrega</b><span>También en línea, si lo prefieres</span></div><div><b>Envíos a todo el país</b><span>Gratis desde <span data-gratis></span> en este ejemplo</span></div><div><b>Tienda física en Bogotá</b><span>Cl. 12 #13-30</span></div></div></section>
+<section class="sec in"><div class="barra"><h2>Compra por categoría</h2></div><div class="tiles" id="tiles"></div></section>
+<section class="sec in"><div class="barra"><h2>Compra por marca</h2></div><div class="marcas" id="marcas"></div></section>
+<section class="sec in" style="padding-bottom:56px"><div class="barra"><h2>Un vistazo al catálogo</h2><a href="#/catalogo">Ver todo el catálogo</a></div><div class="lista" id="lDe"></div></section>
 <style>
 .may{background:var(--sun);color:#10231d}.may .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:52px}.may p{margin:14px 0 20px;font-size:18px;max-width:42ch}.may .b{background:#10231d}
 .esc{display:grid;gap:10px}.esc div{background:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.esc b{font-size:26px;letter-spacing:-.02em}
-footer{background:var(--deep);color:#fff}footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:40px}footer a{color:#fff}footer p{color:#cfe6dc;font-size:15px;margin-top:6px}footer .leg{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:16px;margin:0}
-@media(max-width:680px){.may .in,footer .in{grid-template-columns:1fr}}
+@media(max-width:680px){.may .in{grid-template-columns:1fr}}
 </style>
-<section class="may" id="mayor"><div class="in"><div><h2>¿Vendes por internet? Compra por mayor</h2><p>El descuento se aplica solo en el carrito cuando llevas varias unidades del mismo producto.</p><button class="b" id="probar">Probar con 6 unidades</button></div><div class="esc"><div><span>De 1 a 5 unidades</span><b>Precio normal</b></div><div><span>De 6 a 11 unidades</span><b>15 % menos</b></div><div><span>12 unidades o más</span><b>25 % menos</b></div></div></div></section>
-<footer><div class="in"><div><b>Natural Biovital</b><p>Tienda naturista y cuidado personal. Cl. 12 #13-30, Bogotá.</p></div><div><b>Síguenos</b><p><a href="https://www.instagram.com/natural_biovital">Instagram</a><br><a href="https://www.tiktok.com/@natural_biovital">TikTok</a></p></div><div><b>Compra tranquilo</b><p>Pago contraentrega, cambios y seguimiento de tu pedido por WhatsApp.</p></div><p class="leg">Los suplementos dietarios no son medicamentos ni reemplazan una alimentación equilibrada. Demo diseñado por FCS Tech.</p></div></footer>
+<section class="may" id="mayor"><div class="in"><div><h2>¿Vendes por internet? Compra por mayor</h2><p>Cada producto tiene su precio por mayor. Se aplica solo en el carrito cuando llevas <span data-mayor></span> unidades o más del mismo producto.</p><button class="b" id="probar"><span>Probar con <span data-mayor></span> unidades</span></button></div><div class="esc" id="ejM"></div></div></section>
 </div>
+
+<style>
+.miga{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:15px;color:var(--soft);padding-top:20px}.miga a{color:var(--link)}.miga *+*::before{content:"/";color:var(--soft);display:inline-block;margin-right:8px}
+.cat{padding-block:14px 56px}.cat .barra select{height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.cuerpo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}#filt{border-top:1px solid var(--line)}#filt summary{font-weight:700;min-height:46px;display:flex;align-items:center;cursor:pointer}
+#filt fieldset{display:block;padding-bottom:16px}#filt legend{font-weight:700;padding:0;margin-bottom:4px}#filt fieldset label{border:0;padding:0;min-height:40px;display:flex;gap:10px;align-items:center;font-weight:500}
+.fm{display:block;font-weight:700;padding-bottom:16px}.fm select{display:block;width:100%;height:46px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}.mas{display:flex;justify-content:center;margin-top:32px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:28px 18px}
+.p{display:flex;flex-direction:column}.p .foto{display:block;background:var(--card);border-radius:18px;padding:14px;position:relative}.p .foto svg{display:block;height:170px;margin:auto;max-width:100%;transition:transform .2s}.p .foto:hover svg{transform:translateY(-4px)}
+.p em,.dcto{background:var(--sun);color:#10231d;font-style:normal;font-weight:700;font-size:13px;border-radius:8px;padding:2px 9px}.p em{position:absolute;left:12px;top:12px}
+.p h3{font-size:17px;line-height:1.25;margin:12px 0 2px}.p h3 a{color:inherit;text-decoration:none}.p h3 a:hover{text-decoration:underline}.p>span{color:var(--soft);font-size:15px}.pie{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:end;gap:8px}.pie small{display:block;color:var(--soft);font-size:14px;line-height:1.3}.pie strong{font-size:19px;display:block;line-height:1.2}s{color:var(--soft);font-size:15px;font-weight:500}.pie .b{padding:8px 14px}
+@media(max-width:820px){.cuerpo{grid-template-columns:1fr;gap:16px}#filt{border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.p .foto svg{height:130px}.pie{flex-direction:column;align-items:stretch}}
+</style>
+<div id="pCatalogo" class="pag in" hidden><nav class="miga" aria-label="Ruta" id="miC"></nav><section class="cat"><div class="barra"><div><h1 id="tC" tabindex="-1"></h1><p id="cuantos" role="status" style="color:var(--soft);margin-top:6px"></p></div><label>Ordenar por <select id="orden"><option value="0">Relevancia</option><option value="1">Menor precio</option><option value="2">Mayor precio</option><option value="3">Nombre, A a Z</option></select></label></div>
+<div class="cuerpo"><details id="filt" open><summary>Filtros</summary><fieldset><legend>Precio</legend><label><input type="radio" name="pr" value="0" checked>Todos</label><label><input type="radio" name="pr" value="1">Menos de $30.000</label><label><input type="radio" name="pr" value="2">$30.000 a $60.000</label><label><input type="radio" name="pr" value="3">Más de $60.000</label></fieldset><label class="fm">Marca<select id="fM"></select></label><fieldset><legend>Mostrar</legend><label><input type="checkbox" id="fHay">Solo disponibles</label></fieldset></details>
+<div><div class="lista" id="lista"></div><div class="mas"><button class="b out" id="mas">Ver más</button></div><div id="nada" hidden><p style="margin-bottom:14px">No hay productos con esa búsqueda y esos filtros.</p><button class="b" data-limpiar>Ver todos los productos</button></div></div></div></section></div>
+
+<style>
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding-block:20px 8px;align-items:start}.dg>div:first-child{background:var(--card);border-radius:22px;display:grid;place-items:center;padding:36px 20px}.dg>div:first-child svg{height:380px;max-width:100%}.dg>div:last-child{display:grid;gap:14px}
+.precio{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.precio strong{font-size:32px;letter-spacing:-.02em;line-height:1.1}.precio s{font-size:18px}
+.compra{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px}.pm{display:flex;align-items:center;gap:4px}.pm button{width:44px;border-radius:10px;background:var(--card);font-weight:700;font-size:18px}.pm b{min-width:30px;text-align:center}
+.ficha{margin:0;font-size:15px}.ficha div{display:grid;grid-template-columns:130px 1fr;gap:14px;border-top:1px solid var(--line);padding:10px 0}.ficha dd{margin:0}.ficha dt{color:var(--soft)}
+.nota{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.dg{grid-template-columns:1fr}.dg>div:first-child svg{height:230px}}@media(max-width:1000px){.compra{grid-template-columns:auto 1fr}.compra .out{grid-column:1/-1}}
+.ayuda{max-width:760px;padding-block:14px 56px}.ayuda details{border-top:1px solid var(--line)}.ayuda summary{font-weight:700;font-size:18px;padding:16px 0;cursor:pointer}.ayuda details p{padding-bottom:18px;max-width:65ch}
+</style>
+<div id="pProducto" class="pag in" hidden></div>
+
+<div id="pAyuda" class="pag in" hidden><nav class="miga" aria-label="Ruta"><a href="#/">Inicio</a><span>Ayuda</span></nav><section class="ayuda"><h1 tabindex="-1" style="margin-bottom:24px">Envíos, pagos y ayuda</h1>
+<details open><summary>¿Cuánto cuesta el envío?</summary><p id="ayEnvio"></p></details>
+<details><summary>¿Cómo puedo pagar?</summary><p>Al recibir el pedido o en línea. En este demo ningún pago se cobra.</p></details>
+<details><summary>¿Tengo que crear una cuenta?</summary><p>No. Basta con tu nombre, celular y dirección de entrega.</p></details>
+<details><summary>¿Cómo funciona el precio por mayor?</summary><p>Desde <span data-mayor></span> unidades del mismo producto pagas el precio por mayor de ese producto. Lo ves en su página y el carrito lo aplica solo.</p></details>
+<details><summary>¿Cuánto tarda en llegar?</summary><p>Aquí van los tiempos de entrega reales de la tienda.</p></details>
+<details><summary>¿Puedo cambiar o devolver un producto?</summary><p>Aquí va la política de cambios, devoluciones y derecho de retracto de la tienda.</p></details>
+<details><summary>¿Qué hacen con mis datos?</summary><p>Aquí va la política de tratamiento de datos personales de la tienda.</p></details></section></div>
 
 <style>
 #dueno{padding-block:36px 64px}.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0 36px}.kpi div{background:var(--card);border-radius:18px;padding:18px 20px}.kpi b{display:block;font-size:clamp(25px,7vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.03em}.kpi .y{background:var(--sun);color:#10231d}
 .dos{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}.dos h3{font-size:22px;margin-bottom:8px}
 .ped,.inv{display:grid;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.ped{grid-template-columns:1fr auto}.ped small,.inv small{color:var(--soft);font-size:14px;display:block}.ped .b{padding:6px 14px;font-size:15px}.ped .fin{color:var(--link);font-weight:700}
-.inv{grid-template-columns:1fr auto}.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.bar i.poco{background:#e2552f}
-.pm{display:flex;align-items:center;gap:4px}.pm button{width:44px;border-radius:10px;background:var(--card);font-weight:700;font-size:18px}.pm b{min-width:30px;text-align:center}
+.inv{grid-template-columns:1fr auto}.inv .b{padding:6px 14px;font-size:15px}#qi{width:100%;height:46px;margin:12px 0;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
 @media(max-width:820px){.dos{grid-template-columns:1fr}}
 </style>
-<main id="dueno" class="in" hidden><h2>Tu negocio hoy</h2><p style="color:var(--soft);margin-top:6px">Haz un pedido en la tienda y míralo llegar aquí. Los datos son de ejemplo.</p><div class="kpi" id="kpi"></div><div class="dos"><section><h3>Pedidos</h3><div id="peds"></div></section><section><h3>Inventario</h3><div id="invs"></div></section></div></main>
+<div id="pNegocio" class="pag" hidden><div id="dueno" class="in"><h1 tabindex="-1">Tu negocio hoy</h1><p style="color:var(--soft);margin-top:6px">Haz un pedido en la tienda y míralo llegar aquí. Los pedidos iniciales son de ejemplo.</p><div class="kpi" id="kpi"></div><div class="dos"><section><h3>Pedidos</h3><div id="peds"></div></section><section><h3><label for="qi">Disponibilidad</label></h3><p class="nota">Busca un producto y márcalo como agotado para que nadie lo pida.</p><input id="qi" type="search" placeholder="Buscar producto o marca"><div id="invs"></div></section></div></div></div>
+</main>
+
+<style>
+footer{background:var(--deep);color:#fff}footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:40px}footer a{color:#fff}footer p{color:#cfe6dc;font-size:15px;margin-top:6px}footer .leg{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:16px;margin:0}
+@media(max-width:680px){footer .in{grid-template-columns:1fr}}
+</style>
+<footer id="pieT"><div class="in"><div><b>Natural Biovital</b><p>Tienda naturista y cuidado personal. Cl. 12 #13-30, Bogotá.</p></div><div><b>Síguenos</b><p><a href="https://www.instagram.com/natural_biovital">Instagram</a><br><a href="https://www.tiktok.com/@natural_biovital">TikTok</a></p></div><div><b>Compra tranquilo</b><p><a href="#/ayuda">Envíos, pagos y ayuda</a><br><a href="#/catalogo">Todo el catálogo</a></p></div><p class="leg">Los suplementos dietarios no son medicamentos ni reemplazan una alimentación equilibrada. Demo diseñado por FCS Tech.</p></div></footer>
 
 <style>
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#07150fb3}
@@ -83,53 +128,114 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop
 form{display:grid;gap:12px}form label{font-weight:600;font-size:15px}form input,form select{display:block;width:100%;height:46px;margin-top:4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;font-weight:400}
 fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}fieldset label{border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center}fieldset input{width:20px;height:20px;margin:0;accent-color:var(--green)}fieldset label:has(:checked){border-color:var(--green)}
 .wa{background:#d8f8cf;color:#10231d;border-radius:4px 18px 18px;padding:14px 16px;white-space:pre-line;margin:14px 0}
-#det{border-radius:22px;width:min(760px,calc(100vw - 24px));max-height:92dvh}.dg{display:grid;grid-template-columns:1fr 1fr}.dg>div:first-child{background:var(--card);display:grid;place-items:center;padding:20px}.dg svg{height:270px;max-width:100%}.dg>div:last-child{padding:26px;display:grid;gap:12px;align-content:center}.dg h3{font-size:28px;line-height:1.1}.dg strong{font-size:28px}.dg dl{margin:0;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.dg dd{margin:0}.dg dt{color:var(--soft)}
-@media(max-width:600px){.dg{grid-template-columns:1fr}.dg svg{height:170px}}
+form .ok{display:flex;gap:10px;align-items:center;font-weight:500}form .ok input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--green)}
+.meta{padding:12px 0 4px;font-size:15px;font-weight:600}.meta div{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.meta i{display:block;height:100%;background:var(--green);transform-origin:left}
 #av{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10231d;color:#fff;border-radius:12px;padding:12px 20px;font-weight:600;z-index:9;width:max-content;max-width:90vw}
+#wa{position:fixed;right:18px;bottom:18px;z-index:6;background:#0b6b3a;color:#fff;border-radius:999px;padding:0 20px;min-height:52px;display:flex;align-items:center;font-weight:700;text-decoration:none}
 </style>
 <dialog id="car" aria-label="Carrito"><div class="cab"><h3 id="ct">Tu carrito</h3><button class="x" data-c>Cerrar</button></div><div id="cuerpo"></div></dialog>
-<dialog id="det" aria-label="Producto"><div id="dbox"></div></dialog>
+<a id="wa" target="_blank" rel="noopener" hidden>Escríbenos por WhatsApp</a>
 <div id="av" role="status" hidden></div>
 
+<script src="catalogo.js"></script>
 <script>{
+// Datos de la tienda. whatsapp: indicativo y número sin espacios (57300…). Vacío = no se muestran los botones de WhatsApp.
+// mayor: unidades del mismo producto desde las que se cobra el precio por mayor.
+const TIENDA={whatsapp:'',gratis:150000,mayor:6,envio:{'Bogotá':8000,otras:15000}},MAX=99,PAG=24;
 const $=i=>document.getElementById(i),pesos=n=>'$'+Math.round(n).toLocaleString('es-CO'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CATS=['Proteínas','Vitaminas','Colágeno','Piel, cabello y uñas','Control de peso','Cuidado personal'];
-// id, nombre, presentación, categoría, precio, inventario, forma, color, tapa, destacado
-const P=[['Proteína de suero vainilla','Tarro de 2 libras',0,129900,14,'tarro','#f2d9a0','#10231d','Más vendido'],['Colágeno hidrolizado','Tarro de 500 g',2,68900,22,'tarro','#f28fa6','#fff','Más vendido'],['Vitamina C 1000 mg','Frasco de 100 tabletas',1,34900,31,'frasco','#ff9d2e','#fff',''],['Biotina con zinc','Frasco de 60 cápsulas',3,42900,9,'frasco','#b98ad6','#fff',''],['Proteína vegetal cacao','Tarro de 1 libra',0,89900,6,'tarro','#7a4b34','#c8e08a','Nuevo'],['Omega 3','Frasco de 90 cápsulas',1,52900,18,'frasco','#ffcf45','#177a60',''],['Colágeno bebible frutos rojos','Botella de 500 ml',2,45900,12,'botella','#c23a55','#fff',''],['Aceite de romero','Gotero de 30 ml',3,28900,25,'gotero','#8a5a2b','#10231d',''],['Té verde','Caja de 25 sobres',4,16900,40,'caja','#7fb069','#fff',''],['Fibra de linaza y piña','Tarro de 450 g',4,38900,4,'tarro','#ffd84f','#177a60',''],['Magnesio en polvo','Tarro de 300 g',1,47900,16,'tarro','#5fb3d9','#fff',''],['Jabón de avena y miel','Barra de 100 g',5,12900,33,'caja','#e6b980','#fff',''],['Crema de caléndula','Pote de 120 g',5,24900,3,'pote','#ffa53d','#fff',''],['Creatina monohidratada','Tarro de 300 g',0,79900,11,'tarro','#e2552f','#10231d',''],['Champú de sábila','Botella de 400 ml',5,26900,19,'botella','#6cc3a0','#10231d',''],['Multivitamínico diario','Frasco de 60 tabletas',1,39900,27,'frasco','#e2552f','#fff','']].map((a,i)=>({id:i,n:a[0],d:a[1],c:a[2],p:a[3],s:a[4],f:a[5],k:a[6],t:a[7],e:a[8]}));
 const hoja=(x,y,s,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C-14-9-14-26 0-38 14-26 14-9 0 0z" fill="${c}"/><path d="M-3 2C-20 2-28-9-29-22-14-22-4-12-3 2zM3 2C20 2 28-9 29-22 14-22 4-12 3 2z" fill="${c}" opacity=".8"/></g>`;
 const oscuro=c=>{const n=parseInt(c.slice(1).padEnd(6,c.slice(1)),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<130};
 const F={tarro:['M32 58h96q10 0 10 12v112q0 14-14 14H36q-14 0-14-14V70q0-12 10-12z','M28 26h104q6 0 6 6v26H22V32q0-6 6-6z',[22,96,116,66]],frasco:['M46 62h68q16 4 16 24v96q0 14-14 14H44q-14 0-14-14V86q0-20 16-24z','M46 28h68q5 0 5 5v29H41V33q0-5 5-5z',[30,104,100,62]],botella:['M64 50h32v20q26 8 26 34v80q0 12-12 12H50q-12 0-12-12v-80q0-26 26-34z','M60 22h40v28H60z',[38,112,84,58]],gotero:['M50 88h60q10 0 10 12v84q0 12-12 12H52q-12 0-12-12v-84q0-12 10-12z','M62 60h36v28H62zM70 22q10-10 20 0v38H70z',[40,116,80,52]],caja:['M26 66h108v130H26z','M26 66l12-20h108l-12 20zM134 66l12-20v126l-12 24z',[26,92,108,70]],pote:['M24 112h112v62q0 22-22 22H46q-22 0-22-22z','M20 82h120q4 0 4 5v25H16V87q0-5 4-5z',[24,126,112,44]]};
 let g=0;const dib=(p,x='')=>{const[b,t,[X,Y,W,H]]=F[p.f],i='r'+g++,et=oscuro(p.k)?'#fff':'#0c4839',ho=oscuro(p.k)?p.k:'#fff';return`<svg viewBox="0 0 160 210" ${x} aria-hidden="true"><defs><clipPath id="${i}"><path d="${b}"/></clipPath></defs><ellipse cx="82" cy="198" rx="66" ry="8" fill="#000" opacity=".16"/><path d="${t}" fill="${p.t}"/><path d="${t}" fill="#0b2a20" opacity=".12"/><path d="${b}" fill="${p.k}"/><g clip-path="url(#${i})"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="${et}"/>${hoja(X+W/2,Y+H*.62,H/80,ho)}<rect x="${X+W*.25}" y="${Y+H*.74}" width="${W*.5}" height="5" rx="2.5" fill="${ho}" opacity=".75"/><path d="M112 0h60v210h-60z" fill="#000" opacity=".13"/><path d="M34 0h12v210H34z" fill="#fff" opacity=".28"/></g></svg>`};
-let S={car:{},peds:[{id:1043,n:'Paola Ríos',c:'Medellín',t:122800,i:'1 Colágeno hidrolizado, 1 Fibra de linaza y piña',pg:'Contraentrega',e:0},{id:1042,n:'Suplementos JM',c:'Cali',t:351390,i:'6 Colágeno hidrolizado (por mayor)',pg:'En línea',e:1},{id:1041,n:'Hernán Díaz',c:'Bogotá',t:137900,i:'1 Proteína de suero vainilla',pg:'Contraentrega',e:3}],st:P.map(p=>p.s),v:'t'},cat=-1,paso=0,ult=null;
+const lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),slug=s=>lim(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// Los productos vienen de catalogo.js, que genera herramientas/catalogo.mjs a partir de la lista de precios.
+const CATS=CATALOGO.cats,FORMA={t:'tarro',f:'frasco',b:'botella',g:'gotero',c:'caja',p:'pote'};
+const COLOR=[['#f28fa6','#f7b3a1','#c23a55'],['#ff9d2e','#ffcf45','#e2552f'],['#5fb3d9','#3b7fb8','#8fd0d6'],['#10231d','#c23a2b','#2f5fa8'],['#ffd84f','#b5c94a','#e59a3c'],['#7fb069','#2f8f6b','#b98ad6'],['#7a4b34','#d8a23c','#8d2f3a'],['#f2d9a0','#b98ad6','#6cc3a0'],['#8a5a2b','#c23a55','#3f8f7a'],['#e6b13c','#7fb069','#b5522e'],['#d9b13b','#8fae4a','#c98f3a'],['#6cc3a0','#f2b6c4','#9bb7e0']];
+const us=new Set(),P=CATALOGO.productos.map((a,i)=>{const n=a[0],d=a[1],ma=CATALOGO.marcas[a[2]];let id=slug([n,d,ma].join(' '));while(us.has(id))id+='-2';us.add(id);const k=COLOR[a[3]][[...n].reduce((s,c)=>s+c.charCodeAt(0),0)%3];return{id,i,n,d,ma,c:a[3],f:FORMA[a[4]],k,t:oscuro(k)?'#e9dfc4':'#fff',p:a[5],m:a[6],u:'#/producto/'+id,b:lim([n,ma,d,CATS[a[3]]].join(' '))}}),X=new Map(P.map(p=>[p.id,p]));
+const MARCAS=CATALOGO.marcas.filter(Boolean).sort((a,b)=>a.localeCompare(b,'es'));
+const urlCat=i=>'#/categoria/'+slug(CATS[i]),urlMar=m=>'#/marca/'+slug(m);
+// Otras formas de escribir lo mismo en el buscador.
+const palabras=t=>lim(t).replace(/shampoo|shampu/g,'champu').replace(/ash?a?wa(ga)?nd?h?a/g,'ashwagandha').split(/\s+/).filter(Boolean);
+const buscar=(l,t)=>{const w=palabras(t);if(!w.length)return l;const pts=p=>{const n=lim(p.n);return(n.startsWith(w[0])?0:n.includes(w[0])?1:2)};return l.filter(p=>w.every(x=>p.b.includes(x))).map(p=>[pts(p),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
+const ej=(t,q)=>{const p=buscar(P,t)[0];return{p,q}},pedEj=(id,n,c,pg,e,l)=>{const s=l.reduce((a,{p,q})=>a+pu(p,q)*q,0);return{id,n,c,pg,e,t:s+(s>=TIENDA.gratis?0:TIENDA.envio[c]??TIENDA.envio.otras),i:l.map(({p,q})=>q+' '+p.n+(pu(p,q)<p.p?' (por mayor)':'')).join(', ')}};
+const pu=(p,q)=>q>=TIENDA.mayor?p.m:p.p;
+let S={car:{},ag:new Set(),peds:[pedEj(1043,'Paola Ríos','Medellín','Contraentrega',0,[ej('colágeno hidrolizado',1),ej('fibra de manzana',1)]),pedEj(1042,'Suplementos JM','Cali','En línea',1,[ej('citrato de magnesio',12)]),pedEj(1041,'Hernán Díaz','Bogotá','Contraentrega',3,[ej('creatina monohidratada',1)])]},cat=-1,paso=0,ult=null,ver=PAG;
 const EST=['Nuevo','Empacado','Enviado','Entregado'],ACC=['Marcar empacado','Marcar enviado','Marcar entregado'];
-const pu=(p,q)=>p.p*(q>=12?.75:q>=6?.85:1),its=()=>Object.entries(S.car).map(([i,q])=>({p:P[i],q})),sub=()=>its().reduce((a,{p,q})=>a+pu(p,q)*q,0),env=c=>sub()>=150000?0:c==='Bogotá'?8000:15000;
+const hay=p=>!S.ag.has(p.id),its=()=>Object.entries(S.car).map(([i,q])=>({p:X.get(i),q})),sub=()=>its().reduce((a,{p,q})=>a+pu(p,q)*q,0),env=c=>sub()>=TIENDA.gratis?0:TIENDA.envio[c]??TIENDA.envio.otras;
 const avisar=m=>{$('av').textContent=m;$('av').hidden=false;clearTimeout(avisar.t);avisar.t=setTimeout(()=>$('av').hidden=true,2200)};
-const poner=(i,q)=>{q=Math.min(q,S.st[i]);if(q<1)delete S.car[i];else S.car[i]=q;cuenta()};
-const cuenta=()=>$('n').textContent=its().reduce((a,x)=>a+x.q,0);
-function lista(){const t=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let l=P.filter(p=>(cat<0||p.c===cat)&&lim(p.n+' '+CATS[p.c]+' '+p.d).includes(t));const o=$('orden').value;if(o>0)l=[...l].sort((a,b)=>o==1?a.p-b.p:b.p-a.p);
-$('cats').innerHTML=['Todos',...CATS].map((c,i)=>`<button data-k="${i-1}" aria-pressed="${cat===i-1}">${c}</button>`).join('');
-$('lista').innerHTML=l.map(p=>`<article class="p"><button class="foto" data-v="${p.id}" aria-label="Ver ${p.n}">${dib(p)}${S.st[p.id]<1?'<em>Agotado</em>':S.st[p.id]<5?`<em>Quedan ${S.st[p.id]}</em>`:p.e?`<em>${p.e}</em>`:''}</button><h3>${p.n}</h3><span>${p.d}</span><div><strong>${pesos(p.p)}</strong><button class="b" data-a="${p.id}" ${S.st[p.id]<1?'disabled':''}>Agregar</button></div></article>`).join('');$('nada').hidden=l.length>0}
-function ver(i){const p=P[i];$('dbox').innerHTML=`<div class="cab"><span>${CATS[p.c]}</span><button class="x" data-c>Cerrar</button></div><div class="dg"><div>${dib(p)}</div><div><h3>${p.n}</h3><span>${p.d}</span><strong>${pesos(p.p)}</strong><dl><dt>Por mayor</dt><dd>${pesos(p.p*.85)} desde 6 unidades</dd><dt>Disponibles</dt><dd>${S.st[i]}</dd><dt>Invima</dt><dd>Aquí va el registro o notificación sanitaria del producto</dd><dt>Modo de uso</dt><dd>Aquí va lo que dice la etiqueta</dd></dl><button class="b" data-a="${i}">Agregar al carrito</button></div></div>`;$('det').showModal()}
+const poner=(i,q)=>{q=Math.min(q,MAX);if(q<1||!hay(X.get(i)))delete S.car[i];else S.car[i]=q;cuenta()};
+const cuenta=()=>{$('n').textContent=its().reduce((a,x)=>a+x.q,0);try{localStorage.setItem('nb-carrito',JSON.stringify(S.car))}catch{}};
+const recuperar=()=>{try{for(const[i,q]of Object.entries(JSON.parse(localStorage.getItem('nb-carrito'))||{}))if(X.has(i)&&Number.isInteger(q)&&q>0)S.car[i]=Math.min(q,MAX)}catch{}};
+const enlaceWa=t=>`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(t)}`;
+
+const det=p=>[p.d,p.ma].filter(Boolean).map(esc).join(' · ');
+const tarjeta=p=>{const s=hay(p);return`<article class="p"><a class="foto" href="${p.u}" tabindex="-1" aria-hidden="true">${dib(p)}${s?'':'<em>Agotado</em>'}</a><h3><a href="${p.u}">${esc(p.n)}</a></h3><span>${det(p)}</span><div class="pie"><div><strong>${pesos(p.p)}</strong>${p.m<p.p?`<small>Por mayor ${pesos(p.m)}</small>`:''}</div><button class="b" data-a="${p.id}" aria-label="Agregar ${esc(p.n)}" ${s?'':'disabled'}>${s?'Agregar':'Agotado'}</button></div></article>`};
+const miga=(...x)=>'<a href="#/">Inicio</a>'+x.map(([t,u])=>u?`<a href="${u}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`).join('');
+
+let R={r:'',x:''},cant=1;
+function inicio(){$('tiles').innerHTML=CATS.map((c,i)=>`<a href="${urlCat(i)}">${dib(P.find(p=>p.c===i))}${c}</a>`).join('');$('marcas').innerHTML=MARCAS.map(m=>`<a href="${urlMar(m)}">${esc(m)}</a>`).join('');$('lDe').innerHTML=VISTAZO.map(tarjeta).join('')}
+const VISTAZO=['colágeno hidrolizado 1.000','creatina monohidratada','citrato de magnesio','omega 3','melena de leon','biotina','maca negra','jabón','aceite coco','miel de abejas'].map(t=>buscar(P,t)[0]).filter(Boolean);
+function lista(){const mar=R.r==='marca'&&MARCAS.find(m=>slug(m)===R.x)||'',fm=mar||$('fM').value,pr=document.querySelector('[name=pr]:checked').value,o=$('orden').value;
+const tit=mar||(R.r==='buscar'?`Resultados para “${R.x}”`:cat>=0?CATS[cat]:'Todos los productos');$('tC').textContent=tit;$('miC').innerHTML=miga(...(cat>=0||mar?[['Productos','#/catalogo']]:[]),[tit]);
+let l=buscar(P.filter(p=>(cat<0||p.c===cat)&&(!fm||p.ma===fm)&&(!$('fHay').checked||hay(p))&&(pr==0||(pr==1?p.p<30000:pr==2?p.p>=30000&&p.p<=60000:p.p>60000))),R.r==='buscar'?R.x:'');
+if(o>0)l.sort((a,b)=>o==1?a.p-b.p:o==2?b.p-a.p:a.n.localeCompare(b.n,'es'));
+$('fM').closest('label').hidden=!!mar;$('lista').innerHTML=l.slice(0,ver).map(tarjeta).join('');$('mas').parentNode.hidden=l.length<=ver;$('mas').textContent=`Ver más (${(l.length-ver).toLocaleString('es-CO')})`;$('cuantos').textContent=l.length===1?'1 producto':l.length.toLocaleString('es-CO')+' productos';$('nada').hidden=l.length>0;return tit}
+function producto(p){const s=hay(p),w=palabras(p.n)[0],rel=[...P.filter(x=>x!==p&&x.c===p.c&&lim(x.n).startsWith(w)&&x.ma!==p.ma),...P.filter(x=>x!==p&&x.c===p.c&&x.ma===p.ma),...P.filter(x=>x!==p&&x.c===p.c)].filter((x,i,a)=>a.findIndex(y=>y.n===x.n&&y.ma===x.ma)===i).slice(0,4);
+$('pProducto').innerHTML=`<nav class="miga" aria-label="Ruta">${miga([CATS[p.c],urlCat(p.c)],[p.n])}</nav><div class="dg"><div>${dib(p)}</div><div><div><h1 tabindex="-1">${esc(p.n)}</h1><p class="nota" style="margin-top:6px">${det(p)}</p></div>
+<div class="precio"><strong>${pesos(p.p)}</strong></div>
+${p.m<p.p?`<p><b>${pesos(p.m)} c/u</b> por mayor, desde ${TIENDA.mayor} unidades</p>`:''}
+${s?`<div class="compra"><div class="pm"><button data-q="-1" aria-label="Quitar uno">−</button><b id="cant" role="status">${cant}</b><button data-q="1" aria-label="Agregar uno">+</button></div><button class="b" data-a="${p.id}" data-cant>Agregar al carrito</button><button class="b out" data-ya="${p.id}">Comprar ahora</button></div>`:'<p><b>Agotado por ahora</b></p>'}
+<p class="nota">Envío: ${pesos(TIENDA.envio['Bogotá'])} en Bogotá y ${pesos(TIENDA.envio.otras)} al resto del país. Gratis desde ${pesos(TIENDA.gratis)}.</p>
+<dl class="ficha">${p.ma?`<div><dt>Marca</dt><dd><a href="${urlMar(p.ma)}" style="color:var(--link)">${esc(p.ma)}</a></dd></div>`:''}${p.d?`<div><dt>Presentación</dt><dd>${esc(p.d)}</dd></div>`:''}<div><dt>Ingredientes y uso</dt><dd>Consulta la etiqueta del producto</dd></div><div><dt>Registro Invima</dt><dd>Por confirmar</dd></div></dl>
+<p class="nota">La imagen es una ilustración.${p.c<11?' Este producto no es un medicamento y no reemplaza una alimentación equilibrada.':''}</p></div></div>
+<section class="sec" style="padding-bottom:56px"><div class="barra"><h2>También te puede interesar</h2></div><div class="lista">${rel.map(tarjeta).join('')}</div></section>`}
+
 function carro(){const l=its(),C=$('cuerpo');$('ct').textContent=['Tu carrito','Datos de entrega','Pedido recibido'][paso];
-if(paso===2){C.innerHTML=`<h3 style="margin-top:16px;font-size:24px">Gracias, ${esc(ult.n.split(' ')[0])}</h3><p>Tu pedido ${ult.id} quedó registrado. Así le llega el aviso a la tienda por WhatsApp:</p><div class="wa">${esc(`Nuevo pedido ${ult.id}\n${ult.i}\nTotal: ${pesos(ult.t)} (${ult.pg})\nEntregar a: ${ult.n}, ${ult.c}`)}</div><p style="color:var(--soft);font-size:15px;margin-bottom:16px">Esto es un demo: no se envió ningún mensaje ni se cobró nada.</p><button class="b" data-d>Ver el pedido como dueño</button>`;return}
+if(paso===2){const m=`Nuevo pedido ${ult.id}\n${ult.i}\nTotal: ${pesos(ult.t)} (${ult.pg})\nEntregar a: ${ult.n}, ${ult.c}`;C.innerHTML=`<h3 style="margin-top:16px;font-size:24px">Gracias, ${esc(ult.n.split(' ')[0])}</h3><p>Este es tu pedido ${ult.id}, tal como le llegaría a la tienda por WhatsApp:</p><div class="wa">${esc(m)}</div>${TIENDA.whatsapp?`<a class="b" style="width:100%;margin-bottom:12px" target="_blank" rel="noopener" href="${esc(enlaceWa(m))}">Enviar pedido por WhatsApp</a>`:'<p style="color:var(--soft);font-size:15px;margin-bottom:16px">Esto es un demo: no se envió ningún mensaje ni se cobró nada.</p>'}<button class="b out" data-d>Ver el pedido como dueño</button>`;return}
 if(!l.length){C.innerHTML='<p style="padding:32px 0 16px">Tu carrito está vacío.</p><button class="b" data-c>Ver productos</button>';return}
 const tot=c=>`<div class="tot"><span>Productos</span><span>${pesos(sub())}</span><span>Envío a ${esc(c)}</span><span>${env(c)?pesos(env(c)):'Gratis'}</span><span class="g">Total</span><span class="g" id="gt">${pesos(sub()+env(c))}</span></div>`;
-if(paso===0)C.innerHTML=l.map(({p,q})=>`<div class="li">${dib(p)}<div><b>${p.n}</b><div>${pesos(pu(p,q)*q)}</div>${q>=6?`<small>Por mayor: ${q>=12?25:15} % menos</small>`:''}</div><div class="pm"><button data-m="${p.id}" aria-label="Quitar uno">−</button><b>${q}</b><button data-s="${p.id}" aria-label="Agregar uno">+</button></div></div>`).join('')+tot('Bogotá')+'<button class="b" data-p style="width:100%">Continuar con la entrega</button>';
-else{C.innerHTML=`<form id="fo"><p style="color:var(--soft);font-size:15px;margin-top:8px">Datos inventados para el demo. No escribas datos reales.</p><label>Nombre<input id="fn" required value="Laura Gómez"></label><label>Celular<input id="ft" required inputmode="tel" value="300 555 0142"></label><label>Ciudad<select id="fc">${['Bogotá','Medellín','Cali','Barranquilla','Bucaramanga','Otra ciudad'].map(c=>`<option>${c}</option>`).join('')}</select></label><label>Dirección<input id="fd" required value="Calle 45 # 10-20"></label><fieldset><label><input type="radio" name="pg" value="Contraentrega" checked>Pago al recibir</label><label><input type="radio" name="pg" value="En línea">Pago en línea</label></fieldset><div id="ft2">${tot('Bogotá')}</div><button class="b">Hacer pedido</button><button type="button" class="x" data-b>Volver al carrito</button></form>`;
+const falta=TIENDA.gratis-sub(),meta=`<div class="meta">${falta>0?`Te faltan ${pesos(falta)} para el envío gratis`:'Tu envío es gratis'}<div><i style="transform:scaleX(${Math.min(1,sub()/TIENDA.gratis)})"></i></div></div>`;
+if(paso===0)C.innerHTML=meta+l.map(({p,q})=>`<div class="li">${dib(p)}<div><b>${esc(p.n)}</b><div class="nota">${det(p)}</div><div>${pesos(pu(p,q)*q)}</div>${pu(p,q)<p.p?`<small>Precio por mayor: ${pesos(pu(p,q))} c/u</small>`:''}</div><div class="pm"><button data-m="${p.id}" aria-label="Quitar uno de ${esc(p.n)}">−</button><b>${q}</b><button data-s="${p.id}" aria-label="Agregar uno de ${esc(p.n)}">+</button></div></div>`).join('')+tot('Bogotá')+'<button class="b" data-p style="width:100%">Continuar con la entrega</button>';
+else{C.innerHTML=`<form id="fo"><p style="color:var(--soft);font-size:15px;margin-top:8px">Datos inventados para el demo. No escribas datos reales.</p><label>Nombre<input id="fn" required autocomplete="name" value="Laura Gómez"></label><label>Celular<input id="ft" type="tel" required autocomplete="tel" pattern="3[0-9 ]{9,12}" title="Celular de 10 dígitos que empieza por 3" value="300 555 0142"></label><label>Ciudad<select id="fc">${['Bogotá','Medellín','Cali','Barranquilla','Bucaramanga','Otra ciudad'].map(c=>`<option>${c}</option>`).join('')}</select></label><label>Dirección<input id="fd" required autocomplete="street-address" value="Calle 45 # 10-20"></label><fieldset><label><input type="radio" name="pg" value="Contraentrega" checked>Pago al recibir</label><label><input type="radio" name="pg" value="En línea">Pago en línea</label></fieldset><label class="ok"><input type="checkbox" required>Autorizo usar estos datos para entregar mi pedido</label><div id="ft2">${tot('Bogotá')}</div><button class="b">Hacer pedido</button><button type="button" class="x" data-b>Volver al carrito</button></form>`;
 $('fc').onchange=e=>$('ft2').innerHTML=tot(e.target.value);
-$('fo').onsubmit=e=>{e.preventDefault();const c=$('fc').value;ult={id:Math.max(...S.peds.map(p=>p.id))+1,n:$('fn').value.trim()||'Cliente',c,t:sub()+env(c),i:its().map(({p,q})=>q+' '+p.n+(q>=6?' (por mayor)':'')).join(', '),pg:document.querySelector('[name=pg]:checked').value,e:0};S.peds.unshift(ult);its().forEach(({p,q})=>S.st[p.id]-=q);S.car={};paso=2;todo();carro()}}}
-function dueno(){const poco=S.st.filter(s=>s<5).length;$('kpi').innerHTML=[['Ventas de hoy',pesos(S.peds.reduce((a,p)=>a+p.t,0)),''],['Pedidos',S.peds.length,''],['Por despachar',S.peds.filter(p=>p.e<2).length,'y'],['Por agotarse',poco,'']].map(k=>`<div class="${k[2]}">${k[0]}<b>${k[1]}</b></div>`).join('');
+$('fo').onsubmit=e=>{e.preventDefault();const c=$('fc').value;ult={id:Math.max(...S.peds.map(p=>p.id))+1,n:$('fn').value.trim()||'Cliente',c,t:sub()+env(c),i:its().map(({p,q})=>`${q} ${p.n}${p.d||p.ma?` (${[p.d,p.ma].filter(Boolean).join(', ')})`:''}${pu(p,q)<p.p?', por mayor':''}`).join('; '),pg:document.querySelector('[name=pg]:checked').value,e:0};S.peds.unshift(ult);S.car={};paso=2;cant=1;cuenta();pintar();carro()}}}
+function dueno(){$('kpi').innerHTML=[['Ventas de hoy',pesos(S.peds.reduce((a,p)=>a+p.t,0)),''],['Pedidos',S.peds.length,''],['Por despachar',S.peds.filter(p=>p.e<2).length,'y'],['Productos agotados',S.ag.size,'']].map(k=>`<div class="${k[2]}">${k[0]}<b>${k[1]}</b></div>`).join('');
 $('peds').innerHTML=S.peds.map((p,i)=>`<div class="ped"><div><b>${p.id} · ${esc(p.n)}, ${esc(p.c)}</b><small>${esc(p.i)}</small><small>${pesos(p.t)} · ${p.pg} · ${EST[p.e]}</small></div>${p.e<3?`<button class="b ${p.e?'out':''}" data-e="${i}">${ACC[p.e]}</button>`:'<span class="fin">Entregado</span>'}</div>`).join('');
-$('invs').innerHTML=P.map(p=>p).sort((a,b)=>S.st[a.id]-S.st[b.id]).map(p=>{const s=S.st[p.id];return`<div class="inv"><div><b>${p.n}</b><small>${s<1?'Agotado':s<5?'Quedan pocas, toca pedir':'Con inventario'}</small></div><div class="pm"><button data-im="${p.id}" aria-label="Restar a ${p.n}">−</button><b>${s}</b><button data-is="${p.id}" aria-label="Sumar a ${p.n}">+</button></div><div class="bar"><i class="${s<5?'poco':''}" style="width:${Math.min(100,s*2.5)}%"></i></div></div>`}).join('')}
-function vista(v){S.v=v;$('tienda').hidden=v==='d';$('dueno').hidden=v!=='d';$('vT').setAttribute('aria-pressed',v!=='d');$('vD').setAttribute('aria-pressed',v==='d')}
-function todo(){lista();cuenta();dueno();vista(S.v);}
-$('estante').innerHTML='<path d="M20 0h600v440H20z" fill="#0c4839"/><path d="M20 0h600v14H20z" fill="#083529"/>'+[[1,2,3,5,6],[0,7,10,13,12]].map((f,r)=>{const y=r*212;return f.map((i,k)=>dib(P[i],`x="${36+k*114}" y="${y+18}" width="126" height="166"`)).join('')+`<path d="M8 ${y+174}h624v20H8z" fill="#ffc533"/><path d="M8 ${y+194}h624v10H8z" fill="#c98f12"/>`}).join('');
+inv()}
+function inv(){const t=$('qi').value.trim(),l=t?buscar(P,t):[...P.filter(p=>!hay(p)),...P.filter(hay)];$('invs').innerHTML=l.slice(0,10).map(p=>`<div class="inv"><div><b>${esc(p.n)}</b><small>${det(p)}</small><small>${pesos(p.p)} · por mayor ${pesos(p.m)}</small></div><button class="b ${hay(p)?'out':''}" data-ag="${p.id}" aria-label="${hay(p)?'Marcar agotado':'Volver a vender'}: ${esc(p.n)}">${hay(p)?'Marcar agotado':'Volver a vender'}</button></div>`).join('')+`<p class="nota" style="padding-top:12px">${l.length>10?`10 de ${l.length.toLocaleString('es-CO')} productos. Busca para ver otros.`:l.length?'':'No hay productos con esa búsqueda.'}</p>`}
+
+// Páginas: #/ · #/catalogo · #/categoria/x · #/marca/x · #/buscar/x · #/producto/x · #/ayuda · #/negocio
+function pintar(){const{r,x}=R,p=r==='producto'&&X.get(x);cat=r==='categoria'?CATS.findIndex(c=>slug(c)===x):-1;let pag='pInicio',t='';
+if(p){pag='pProducto';producto(p);t=p.n}else if(['catalogo','categoria','marca','buscar','producto'].includes(r)){pag='pCatalogo';t=lista()}else if(r==='ayuda'){pag='pAyuda';t='Ayuda'}else if(r==='negocio'){pag='pNegocio';dueno();t='Vista del dueño'}else inicio();
+document.querySelectorAll('.pag').forEach(e=>e.hidden=e.id!==pag);const d=pag==='pNegocio';$('tienda').hidden=$('pieT').hidden=d;$('wa').hidden=d||!TIENDA.whatsapp;$('vT').setAttribute('aria-pressed',!d);$('vD').setAttribute('aria-pressed',d);
+document.title=(t?t+' | ':'')+'Natural Biovital (demo)';document.querySelectorAll('#menu a').forEach(a=>{if(a.getAttribute('href')===location.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});return pag}
+function ruta(escribe){const[,r='',x='']=location.hash.split('/');let v=x;try{v=decodeURIComponent(x)}catch{}R={r,x:v};cant=1;ver=PAG;const pag=pintar();if(escribe===true)return;
+$('q').value=r==='buscar'?v:'';if($('car').open)$('car').close();scrollTo(0,0);if(ruta.ya)document.querySelector('#'+pag+' h1')?.focus({preventScroll:true});ruta.ya=true}
+const abrir=()=>{paso=0;carro();if(!$('car').open)$('car').showModal()};
+$('menu').innerHTML=[['Todo','#/catalogo'],...CATS.map((c,i)=>[c,urlCat(i)]),['Ayuda','#/ayuda']].map(([t,u])=>`<a href="${u}">${t}</a>`).join('');
+$('fM').innerHTML='<option value="">Todas</option>'+MARCAS.map(m=>`<option>${esc(m)}</option>`).join('');
+document.querySelectorAll('[data-mayor]').forEach(e=>e.textContent=TIENDA.mayor);
+$('ejM').innerHTML=VISTAZO.slice(0,3).map(p=>`<div><span>${esc(p.n)}<br><small>${pesos(p.p)} por unidad</small></span><b>${pesos(p.m)}</b></div>`).join('');
+document.querySelectorAll('[data-gratis]').forEach(e=>e.textContent=pesos(TIENDA.gratis));
+$('ayEnvio').textContent=`${pesos(TIENDA.envio['Bogotá'])} en Bogotá y ${pesos(TIENDA.envio.otras)} al resto del país. Desde ${pesos(TIENDA.gratis)} en productos, el envío es gratis. Son valores de ejemplo.`;
+if(TIENDA.whatsapp)$('wa').href=enlaceWa('Hola, quiero hacer un pedido.');
+if(innerWidth<=820)$('filt').open=false;
+$('estante').innerHTML='<path d="M20 0h600v440H20z" fill="#0c4839"/><path d="M20 0h600v14H20z" fill="#083529"/>'+[[1,0,2,8,4],[3,7,6,10,11]].map((f,r)=>{const y=r*212;return f.map((c,k)=>dib(P.find(p=>p.c===c&&p.f===['tarro','frasco','botella','gotero','pote'][(k+r*2)%5])||P.find(p=>p.c===c),`x="${36+k*114}" y="${y+18}" width="126" height="166"`)).join('')+`<path d="M8 ${y+174}h624v20H8z" fill="#ffc533"/><path d="M8 ${y+194}h624v10H8z" fill="#c98f12"/>`}).join('');
+const agregar=(i,n)=>{const a=S.car[i]||0;if(!hay(X.get(i)))return false;if(a+n>MAX){avisar(`Máximo ${MAX} unidades por producto`);return false}poner(i,a+n);return true};
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
-if('k'in d){cat=+d.k;lista()}else if('v'in d)ver(+d.v);else if('a'in d){const i=+d.a,a=S.car[i]||0;if(a>=S.st[i])return avisar('No hay más unidades disponibles');poner(i,a+1);$('det').close();avisar(P[i].n+' está en tu carrito')}
-else if('m'in d){poner(+d.m,S.car[d.m]-1);carro()}else if('s'in d){if(S.car[d.s]>=S.st[d.s])avisar('No hay más unidades disponibles');poner(+d.s,S.car[d.s]+1);carro()}else if('c'in d){$('car').close();$('det').close()}else if('p'in d){paso=1;carro()}else if('b'in d){paso=0;carro()}
-else if('d'in d){$('car').close();vista('d');scrollTo(0,0)}else if('e'in d){S.peds[d.e].e++;dueno()}else if('im'in d){S.st[d.im]=Math.max(0,S.st[d.im]-1);if(S.car[d.im])poner(+d.im,S.car[d.im]);dueno();lista()}else if('is'in d){S.st[d.is]++;dueno();lista()}});
-$('abrir').onclick=()=>{paso=0;carro();$('car').showModal()};$('vT').onclick=()=>{vista('t');scrollTo(0,0)};$('vD').onclick=()=>{dueno();vista('d');scrollTo(0,0)};
-$('q').oninput=()=>{lista();$('catalogo').scrollIntoView()};$('orden').onchange=lista;$('irM').onclick=()=>$('mayor').scrollIntoView();
-$('probar').onclick=()=>{poner(1,Math.max(6,S.car[1]||0));paso=0;carro();$('car').showModal()};
-const ini=d=>{if(d?.peds)S=d;todo()};ini();
+if('a'in d){if(agregar(d.a,'cant'in d?cant:1))avisar(X.get(d.a).n+' está en tu carrito')}
+else if('ya'in d){if(S.car[d.ya]||agregar(d.ya,cant))abrir()}
+else if('q'in d){cant=Math.max(1,Math.min(MAX,cant+ +d.q));$('cant').textContent=cant}
+else if('limpiar'in d){document.querySelector('[name=pr][value="0"]').checked=true;$('fHay').checked=false;$('fM').value='';if(location.hash==='#/catalogo')lista();else location.hash='#/catalogo'}
+else if('m'in d||'s'in d){const i=d.m??d.s,n='m'in d?-1:1;if(n>0&&S.car[i]>=MAX)avisar(`Máximo ${MAX} unidades por producto`);poner(i,S.car[i]+n);carro();($('cuerpo').querySelector(`[data-${n<0?'m':'s'}="${i}"]`)||$('cuerpo').querySelector('button'))?.focus()}
+else if('c'in d)$('car').close();else if('p'in d){paso=1;carro();$('fn').focus()}else if('b'in d){paso=0;carro()}else if('d'in d)location.hash='#/negocio'
+else if('e'in d){S.peds[d.e].e++;dueno()}else if('ag'in d){const p=X.get(d.ag);if(hay(p)){S.ag.add(p.id);delete S.car[p.id];cuenta()}else S.ag.delete(p.id);dueno();$('invs').querySelector(`[data-ag="${p.id}"]`)?.focus()}});
+$('salto').onclick=e=>{e.preventDefault();$('contenido').focus()};
+$('abrir').onclick=abrir;$('vT').onclick=()=>{location.hash='#/'};$('vD').onclick=()=>{location.hash='#/negocio'};
+$('q').oninput=()=>{const t=$('q').value.trim(),h=t?'#/buscar/'+encodeURIComponent(t):'#/catalogo';history[R.r==='buscar'?'replaceState':'pushState'](null,'',h);ruta(true);scrollTo(0,0)};
+const filtrar=()=>{ver=PAG;lista()};$('orden').onchange=filtrar;$('filt').onchange=filtrar;$('qi').oninput=inv;$('irM').onclick=()=>$('mayor').scrollIntoView();
+$('mas').onclick=()=>{const n=ver;ver+=PAG;lista();$('lista').children[n]?.querySelector('h3 a').focus({preventScroll:true})};
+$('probar').onclick=()=>{const i=VISTAZO[0].id;poner(i,Math.max(TIENDA.mayor,S.car[i]||0));abrir()};
+addEventListener('hashchange',()=>ruta());recuperar();cuenta();ruta();
+
 }</script></body></html>

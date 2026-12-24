@@ -1,0 +1,39 @@
+# Natural Biovital
+
+Tienda en línea de una tienda naturista de Bogotá: suplementos, vitaminas y cuidado personal. Responde en español, claro y breve.
+
+@AGENTS.md
+
+## Estado
+
+- Demo sin servidor: los pedidos no le llegan a nadie y no se cobra nada.
+- El catálogo y los precios son los de la lista 2026 del cliente. Los costos de envío, los pedidos iniciales y el mínimo de 6 unidades para el precio por mayor son supuestos.
+- Falta definir: WhatsApp, envíos, pagos, registros Invima, fotos y políticas de cambios y de datos.
+
+## Archivos
+
+- `index.html`: toda la tienda (diseño, páginas, carrito y vista del dueño). La configuración está en `TIENDA`.
+- `catalogo.js`: productos y precios. Se genera; no se edita a mano.
+- `herramientas/catalogo.mjs`: convierte el PDF de precios en `catalogo.js`. Ahí se corrigen nombres, categorías y exclusiones.
+- `catalogo-revisar.csv`: filas sin publicar y su motivo. No va a git.
+- `.claude/`: agentes, skills y reglas. No va a git.
+
+## Comandos
+
+```bash
+# Actualizar el catálogo con una lista nueva
+npm install --no-save pdfjs-dist@4
+node herramientas/catalogo.mjs "ruta/lista.pdf"
+```
+
+La página se abre directamente en el navegador; no se compila.
+
+## Reglas que no se rompen
+
+- Lee `.claude/rules/sitio-web.md` antes de tocar la página.
+- No publiques afirmaciones de que un producto cura, trata o previene enfermedades.
+- No vuelvas a publicar los productos excluidos sin que el dueño lo confirme.
+- No inventes precios, existencias, reseñas ni registros Invima.
+- No subas `.env`, tokens ni datos de clientes. No muestres el contenido de `.env`.
+- Commit, push y publicación solo cuando el usuario lo pida.
+- Después de cambiar la página, prueba la compra completa y revisa 375, 768 y 1440 px.
